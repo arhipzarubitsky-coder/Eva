@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Єва</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="magic-bento.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="bento-cinema.css">
+  <link rel="stylesheet" href="reflective-card.css">
+  <link rel="stylesheet" href="pricing.css">
+  <link rel="stylesheet" href="bell-toggle.css">
+  <link rel="stylesheet" href="sections.css">
+  <link rel="stylesheet" href="ua-map.css">
+</head>
+<body>
+  <div class="loader">
+    <div class="orbit"><span></span><span></span><span></span></div>
+    <p class="label">Loading <b class="count">0</b>%</p>
+  </div>
+
+  <!-- Постоянный анимированный фон -->
+  <div class="galaxy-bg" aria-hidden="true"></div>
+
+  <!-- Затемнение страницы, пока открыто меню (клик — закрыть) -->
+  <div class="nav-scrim" aria-hidden="true"></div>
+
+  <!-- Шапка с меню -->
+  <header class="site-header">
+    <!-- Кнопка уведомлений (BellToggle) -->
+    <div class="bell-slot"></div>
+    <!-- Мова: українська / російська -->
+    <button class="lang-toggle" type="button" aria-label="Мова сайту: українська. Перемкнути на російську">
+      <span data-l="uk">UA</span><span data-l="ru">RU</span>
+    </button>
+    <div class="nav-wrap">
+      <button class="nav-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-panel"></div>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- Надпись «Єва»: стоит наверху страницы, не едет за прокруткой -->
+    <a class="brand" href="#home" aria-label="Єва — на головну">Єва</a>
+
+    <section class="hero">
+      <canvas class="light-rays"></canvas>
+
+      <h1 class="hero-title" aria-label="Єва"></h1>
+    </section>
+
+    <!-- Головна: что мы делаем + карточки MagicBento -->
+    <section class="intro-block" id="home">
+      <div class="container intro-grid">
+        <!-- Узкая колонка слева: заголовок + карточки -->
+        <div class="intro-main">
+          <h1 class="intro-title">Підписка на евакуацію авто</h1>
+          <p class="intro-lead">Платите щомісяця, а при поломці чи ДТП евакуатор безкоштовно відвезе ваше авто в автосервіс, який ви обрали.</p>
+          <div class="bento"></div>
+        </div>
+        <!-- Место справа под следующий блок -->
+        <div class="intro-aside"></div>
+      </div>
+    </section>
+
+    <!-- Тарифы: металлические карточки по кругу (после блока «Головна»).
+         Прокрутка (колесо, тачпад, палец) вращает круг -->
+    <section class="tariffs" id="pricing" aria-labelledby="pricing-title">
+      <div class="tariffs__sticky">
+        <div class="tariffs__head">
+          <h2 class="tariffs__title" id="pricing-title">Тарифи</h2>
+          <p class="tariffs__lead">Мінімальний термін 3 місяці. Підписка починає діяти через 3 доби після оплати.</p>
+          <div class="period" role="radiogroup" aria-label="Період оплати">
+            <button type="button" role="radio" aria-checked="true" data-period="month">Місяць</button>
+            <button type="button" role="radio" aria-checked="false" data-period="year">Рік</button>
+          </div>
+        </div>
+        <div class="tariffs__ring">
+          <div class="tariffs__spinner"></div>
+        </div>
+        <div class="tariffs__foot">
+          <nav class="tariffs__dots" aria-label="Тарифи"></nav>
+          <button class="btn btn--amber tariffs__buy" type="button" data-order>Оформити «Базовий»</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Що входить у кожен тариф (ТЗ, розділ 5): список розгортається по кліку -->
+    <section class="sec" id="services" aria-labelledby="services-title">
+      <div class="container narrow">
+        <button class="compare-toggle reveal" type="button" aria-expanded="false" aria-controls="compare">
+          <span>
+            <span class="compare-toggle__title" id="services-title">Порівняти послуги в тарифах</span>
+            <span class="compare-toggle__sub">10 послуг: що входить у Базовий, Розширений і Преміум</span>
+          </span>
+          <span class="compare-toggle__chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+        <div class="compare" id="compare" hidden>
+          <div class="compare__scroll">
+            <table class="compare__table">
+              <thead><tr><th scope="col">Послуга</th><th scope="col">Базовий</th><th scope="col">Розширений</th><th scope="col">Преміум</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="compare__note">Послуги понад ліміт оплачуються окремо за тарифом підрядника. Ви бачите мінімальну суму й самі підтверджуєте остаточну.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Покриття (ТЗ, розділ 4 + уточнення: вся Україна) -->
+    <section class="sec" id="coverage" aria-labelledby="coverage-title">
+      <div class="container coverage">
+        <div class="coverage__info reveal">
+          <h2 class="sec__title" id="coverage-title">Покриття</h2>
+          <p class="sec__lead">Працюємо по всій Україні. Евакуація недоступна лише в зонах бойових дій, на тимчасово окупованих територіях і під час комендантської години. Якщо адреса в такій зоні, ви одразу бачите причину.</p>
+          <form class="check" novalidate>
+            <label class="field">
+              <span class="field__label">Перевірте свою адресу</span>
+              <span class="check__row">
+                <input class="field__input" name="address" type="text" placeholder="Місто, вулиця" autocomplete="street-address" required>
+                <button class="btn btn--amber" type="submit">Перевірити</button>
+              </span>
+            </label>
+            <p class="check__result" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+        <div class="coverage__map reveal" style="--d:1">
+          <div class="ua-map" role="img" aria-label="Карта покриття: Єва працює по всій Україні"></div>
+          <div class="coverage__legend">
+            <span><i class="dot dot--on"></i>Працюємо</span>
+            <span><i class="dot dot--off"></i>Прифронтові та прикордонні громади</span>
+            <span><i class="dot dot--tot"></i>Тимчасово окуповані території</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Часті питання (ТЗ, розділ 6; відповіді з правил продукту, розділ 4) -->
+    <section class="sec" id="faq" aria-labelledby="faq-title">
+      <div class="container narrow">
+        <header class="sec__head reveal">
+          <h2 class="sec__title" id="faq-title">Часті питання</h2>
+        </header>
+        <div class="faq"></div>
+      </div>
+    </section>
+
+    <!-- Партнерам (ТЗ, розділ 6): заявка для СТО, автосалонів і власників евакуаторів -->
+    <section class="sec" id="partners" aria-labelledby="partners-title">
+      <div class="container split">
+        <div class="reveal">
+          <h2 class="sec__title" id="partners-title">Партнерам</h2>
+          <p class="sec__lead">Підписники Єви — постійний потік клієнтів, які вже вирішили, куди везти авто.</p>
+          <ul class="perks">
+            <li class="perk"><span class="perk__ico"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><span><b>СТО й автосалони</b>Бачите привезених клієнтів і комісії, задаєте знижки для підписників.</span></li>
+            <li class="perk"><span class="perk__ico"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span><span><b>Власники евакуаторів</b>Отримуєте заявки, керуєте машинами й водіями, бачите виплати та рейтинг.</span></li>
+          </ul>
+        </div>
+        <form class="panel form reveal" style="--d:1" data-form="partner" novalidate>
+          <div class="seg" role="radiogroup" aria-label="Хто ви">
+            <button type="button" role="radio" aria-checked="true" data-value="sto">СТО</button>
+            <button type="button" role="radio" aria-checked="false" data-value="dealer">Автосалон</button>
+            <button type="button" role="radio" aria-checked="false" data-value="tow">Евакуатори</button>
+          </div>
+          <input type="hidden" name="type" value="sto">
+          <label class="field"><span class="field__label">Назва компанії</span><input class="field__input" name="company" required></label>
+          <div class="field-row">
+            <label class="field"><span class="field__label">Телефон</span><input class="field__input" name="phone" type="tel" inputmode="tel" placeholder="+380" required></label>
+            <label class="field"><span class="field__label">Місто</span><input class="field__input" name="city" required></label>
+          </div>
+          <label class="field"><span class="field__label">Коментар</span><textarea class="field__input" name="comment" rows="3"></textarea></label>
+          <label class="consent"><input type="checkbox" name="consent" required><span>Погоджуюсь з обробкою персональних даних</span></label>
+          <button class="btn btn--amber btn--wide" type="submit">Надіслати заявку</button>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Контакти (ТЗ, розділ 6) -->
+    <section class="sec" id="contact" aria-labelledby="contact-title">
+      <div class="container split">
+        <div class="reveal">
+          <h2 class="sec__title" id="contact-title">Контакти</h2>
+          <p class="sec__lead">Питання щодо підписки, оплати чи заявки — пишіть або телефонуйте. Під час евакуації краще одразу тиснути SOS.</p>
+          <div class="contacts">
+            <a class="contact panel" href="tel:+380000000000"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.83 16.57a1 1 0 0 0 1.21-.3l.36-.47A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.47.35a1 1 0 0 0-.29 1.23 14 14 0 0 0 6.39 6.39"/></svg><span><small>Телефон</small>+380 00 000 00 00</span></a>
+            <a class="contact panel" href="mailto:hello@example.com"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span><small>Email</small>hello@example.com</span></a>
+            <a class="contact panel" href="#" data-soon><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span><small>Месенджер</small>Telegram</span></a>
+            <a class="contact panel" href="#" data-soon><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span><small>Месенджер</small>WhatsApp</span></a>
+          </div>
+        </div>
+        <form class="panel form reveal" style="--d:1" data-form="contact" novalidate>
+          <label class="field"><span class="field__label">Ваше імʼя</span><input class="field__input" name="name" autocomplete="name" required></label>
+          <label class="field"><span class="field__label">Телефон або email</span><input class="field__input" name="reach" required></label>
+          <label class="field"><span class="field__label">Повідомлення</span><textarea class="field__input" name="message" rows="4" required></textarea></label>
+          <label class="consent"><input type="checkbox" name="consent" required><span>Погоджуюсь з обробкою персональних даних</span></label>
+          <button class="btn btn--amber btn--wide" type="submit">Надіслати</button>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Подвал (ТЗ, розділ 6) -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <span class="footer__brand">Єва</span>
+        <p class="footer__muted">Підписка на евакуацію авто по всій Україні.</p>
+      </div>
+      <nav class="footer__links" aria-label="Документи">
+        <a href="#" data-soon>Публічна оферта</a>
+        <a href="#" data-soon>Архів оферти</a>
+        <a href="#" data-soon>Конфіденційність і cookie</a>
+      </nav>
+      <div class="footer__apps">
+        <span class="footer__muted">Застосунок скоро</span>
+        <span class="store">App Store</span>
+        <span class="store">Google Play</span>
+      </div>
+    </div>
+    <div class="container footer__legal">
+      <span>© 2026 Єва</span>
+      <span>Реквізити юрособи зʼявляться після реєстрації</span>
+    </div>
+  </footer>
+
+  <!-- Оформлення підписки: 3 кроки (ТЗ, розділ 7) -->
+  <dialog class="order" aria-labelledby="order-title">
+    <form class="order__box panel" method="dialog" novalidate>
+      <button class="order__close" type="button" aria-label="Закрити" data-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      <ol class="order__steps" aria-label="Кроки">
+        <li data-step-dot="1" aria-current="step">Замовлення</li>
+        <li data-step-dot="2">Оплата</li>
+        <li data-step-dot="3">Готово</li>
+      </ol>
+
+      <section class="order__step" data-step="1">
+        <h2 class="order__title" id="order-title">Оформити підписку</h2>
+        <div class="order__plans" role="radiogroup" aria-label="Тариф"></div>
+        <div class="field-row">
+          <label class="field"><span class="field__label">Телефон</span><input class="field__input" name="phone" type="tel" inputmode="tel" placeholder="+380" required></label>
+          <label class="field"><span class="field__label">Держномер</span><input class="field__input" name="plate" placeholder="AA 0000 AA" required></label>
+        </div>
+        <label class="field"><span class="field__label">VIN (необовʼязково)</span><input class="field__input" name="vin" maxlength="17"></label>
+        <label class="consent"><input type="checkbox" name="consent" required><span>Погоджуюсь з публічною офертою та обробкою персональних даних</span></label>
+        <button class="btn btn--amber btn--wide" type="button" data-next>Далі — оплата</button>
+        <p class="form__status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="order__step" data-step="2" hidden>
+        <h2 class="order__title">Спосіб оплати</h2>
+        <div class="pay" role="radiogroup" aria-label="Спосіб оплати">
+          <button type="button" role="radio" aria-checked="true" data-pay="card">Картка Visa / Mastercard</button>
+          <button type="button" role="radio" aria-checked="false" data-pay="wallet">Apple Pay / Google Pay</button>
+          <button type="button" role="radio" aria-checked="false" data-pay="parts">Monobank «Оплата частинами»</button>
+          <button type="button" role="radio" aria-checked="false" data-pay="invoice">Рахунок для юросіб</button>
+          <button type="button" role="radio" aria-checked="false" data-pay="manager">Через менеджера</button>
+        </div>
+        <p class="order__sum">До сплати: <b data-sum></b></p>
+        <div class="order__nav">
+          <button class="btn btn--ghost" type="button" data-back>Назад</button>
+          <button class="btn btn--amber" type="button" data-pay-go>Оплатити</button>
+        </div>
+      </section>
+
+      <section class="order__step" data-step="3" hidden>
+        <div class="order__done">
+          <span class="order__badge" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <h2 class="order__title">Заявку прийнято</h2>
+          <p class="order__text" data-done-text></p>
+          <button class="btn btn--amber btn--wide" type="button" data-close>Добре</button>
+        </div>
+      </section>
+    </form>
+  </dialog>
+
+
+  <script src="light-rays.js"></script>
+  <script src="tech-text.js"></script>
+  <script src="galaxy.js"></script>
+  <script src="gooey-nav.js"></script>
+  <script src="magic-bento.js"></script>
+  <script src="bento-content.js"></script>
+  <script src="bento-cinema.js"></script>
+  <script src="reflective-card.js"></script>
+  <script src="pricing.js"></script>
+  <script src="bell-toggle.js"></script>
+  <script src="ua-map-data.js"></script>
+  <script src="ua-map.js"></script>
+  <script src="sections.js"></script>
+  <script src="script.js"></script>
+  <script src="i18n.js"></script>
+</body>
+</html>

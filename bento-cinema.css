@@ -1,0 +1,427 @@
+/* ==========================================================
+   «Єва» — кинематографичный слой для карточек MagicBento.
+   Идея: панели приборов ночью, по стеклу скользит свет
+   янтарного маячка эвакуатора. Всё играет само, без курсора.
+   ========================================================== */
+
+@property --cine-a {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.bento {
+  --cine-amber: #ffb35c;
+  --cine-amber-soft: rgba(255, 179, 92, 0.55);
+  --cine-steel: #c8d4ff;
+  --cine-red: #ff4a3d;
+}
+
+/* Глубокое стекло: темнее, с внутренней виньеткой и бликом сверху */
+.bento .magic-bento__card {
+  isolation: isolate;
+  background:
+    radial-gradient(120% 80% at 50% -20%, rgba(200, 212, 255, 0.07), transparent 60%),
+    linear-gradient(180deg, rgba(18, 21, 34, 0.82), rgba(8, 10, 17, 0.88));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 0 60px rgba(0, 0, 0, 0.55),
+    0 30px 60px -30px rgba(0, 0, 0, 0.9);
+}
+
+.cine-edge,
+.cine-sweep,
+.cine-grain {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Свет, который бежит по кромке карточки (как отблеск маячка) */
+.cine-edge {
+  z-index: 3;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--cine-a),
+    transparent 0deg 250deg,
+    rgba(200, 212, 255, 0.45) 290deg,
+    var(--cine-amber) 330deg,
+    rgba(255, 240, 220, 0.95) 340deg,
+    transparent 352deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  animation: cine-orbit 9s linear infinite;
+  animation-delay: calc(var(--cine-i) * -2.3s);
+  opacity: 1;
+}
+
+/* Мягкое свечение того же света внутрь стекла */
+.cine-edge::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--cine-a), transparent 0 300deg, rgba(255, 179, 92, 0.10) 335deg, transparent 355deg);
+  filter: blur(14px);
+  animation: inherit;
+}
+
+@keyframes cine-orbit {
+  to { --cine-a: 360deg; }
+}
+
+/* Анаморфный блик, который раз в несколько секунд проходит по стеклу */
+.cine-sweep {
+  z-index: 2;
+  overflow: hidden;
+}
+
+.cine-sweep::before {
+  content: "";
+  position: absolute;
+  top: -40%;
+  bottom: -40%;
+  left: 0;
+  width: 45%;
+  background: linear-gradient(100deg,
+    transparent 0%,
+    rgba(200, 212, 255, 0.03) 35%,
+    rgba(235, 240, 255, 0.11) 50%,
+    rgba(200, 212, 255, 0.03) 65%,
+    transparent 100%);
+  transform: translateX(-120%) skewX(-18deg);
+  will-change: transform;
+  animation: cine-sweep 8s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+  animation-delay: calc(var(--cine-i) * 1.4s + 1s);
+}
+
+@keyframes cine-sweep {
+  0%   { transform: translateX(-120%) skewX(-18deg); }
+  28%  { transform: translateX(330%) skewX(-18deg); }
+  100% { transform: translateX(330%) skewX(-18deg); }
+}
+
+/* Плёночное зерно (двигаем слой transform'ом — дёшево для видеокарты) */
+.cine-grain {
+  z-index: 2;
+  overflow: hidden;
+  opacity: 0.045;
+}
+
+.cine-grain::before {
+  content: "";
+  position: absolute;
+  inset: -40px;
+  will-change: transform;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: cine-grain 0.9s steps(4) infinite;
+}
+
+@keyframes cine-grain {
+  0%   { transform: translate3d(0, 0, 0); }
+  25%  { transform: translate3d(-30px, 20px, 0); }
+  50%  { transform: translate3d(25px, -30px, 0); }
+  75%  { transform: translate3d(-15px, -10px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+/* Контент поверх слоёв */
+.bento .magic-bento__header,
+.bento .magic-bento__content,
+.bento .magic-bento__visual {
+  position: relative;
+  z-index: 4;
+}
+
+/* Заголовки чуть плотнее, подписи спокойнее */
+.bento .magic-bento__title {
+  letter-spacing: -0.01em;
+}
+
+/* ---------- SOS: не «кнопка-конфета», а светящаяся линза с радаром ---------- */
+.bento .eva-sos__btn {
+  width: 42px;
+  height: 42px;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(255, 215, 205, 0.55), transparent 32%),
+    radial-gradient(circle at 50% 55%, #ff5446 0%, #b3140c 58%, #3a0503 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 180, 170, 0.25),
+    inset 0 -6px 12px rgba(0, 0, 0, 0.45),
+    0 0 22px rgba(255, 60, 45, 0.45),
+    0 0 60px rgba(255, 60, 45, 0.18);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+  animation: cine-sos-breathe 2.4s ease-in-out infinite;
+}
+
+/* Радарный луч вокруг линзы */
+.bento .eva-sos__btn::before {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  z-index: -1;
+  border-radius: 50%;
+  background: conic-gradient(from var(--cine-a), transparent 0 290deg, rgba(255, 80, 60, 0.45) 355deg, transparent 360deg);
+  -webkit-mask: radial-gradient(circle, transparent 21px, #000 22px, #000 29px, transparent 30px);
+          mask: radial-gradient(circle, transparent 21px, #000 22px, #000 29px, transparent 30px);
+  animation: cine-orbit 2.6s linear infinite;
+}
+
+.bento .eva-sos__ring {
+  border-width: 1px;
+  border-color: rgba(255, 90, 70, 0.55);
+}
+
+@keyframes cine-sos-breathe {
+  0%, 100% { box-shadow: inset 0 0 0 1px rgba(255,180,170,.25), inset 0 -6px 12px rgba(0,0,0,.45), 0 0 18px rgba(255,60,45,.35), 0 0 50px rgba(255,60,45,.12); }
+  50%      { box-shadow: inset 0 0 0 1px rgba(255,180,170,.35), inset 0 -6px 12px rgba(0,0,0,.45), 0 0 30px rgba(255,60,45,.6),  0 0 80px rgba(255,60,45,.25); }
+}
+
+.bento .eva-sos__meta b {
+  font-family: "Unbounded", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+/* ---------- «Що таке Єва»: в углу вращается янтарный маячок ---------- */
+.cine-beacon {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 4;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cine-amber);
+  box-shadow: 0 0 10px var(--cine-amber), 0 0 24px rgba(255, 179, 92, 0.5);
+  animation: cine-beacon-flash 1.6s steps(1) infinite;
+}
+
+.cine-beacon::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 260px;
+  height: 260px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: conic-gradient(from var(--cine-a), transparent 0 320deg, rgba(255, 179, 92, 0.16) 350deg, transparent 360deg);
+  animation: cine-orbit 3.2s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes cine-beacon-flash {
+  0%, 100% { opacity: 1; }
+  8%       { opacity: 0.35; }
+  14%      { opacity: 1; }
+}
+
+/* ---------- «Як це працює»: шаги проигрываются по кругу ---------- */
+.bento .magic-bento__step {
+  transition: color 0.4s ease, background-color 0.4s ease;
+}
+
+/* ---------- «Що входить»: подсветка бежит по списку ---------- */
+.bento .eva-services .magic-bento__setting {
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.6s ease, background 0.6s ease;
+}
+
+.bento .eva-services .magic-bento__setting::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255, 179, 92, 0.16), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.bento .eva-services .magic-bento__setting.is-lit {
+  box-shadow: inset 2px 0 0 var(--cine-amber), inset 0 0 0 1px rgba(255, 179, 92, 0.22);
+}
+
+.bento .eva-services .magic-bento__setting.is-lit::before { opacity: 1; }
+.bento .eva-services .magic-bento__setting .eva-ico { transition: color 0.6s ease, filter 0.6s ease; }
+.bento .eva-services .magic-bento__setting.is-lit .eva-ico {
+  color: var(--cine-amber);
+  filter: drop-shadow(0 0 6px rgba(255, 179, 92, 0.7));
+}
+
+/* ---------- «Одна система»: ядро светится янтарём ---------- */
+.bento .eva-net__core {
+  background: radial-gradient(circle at 50% 30%, rgba(255, 179, 92, 0.22), rgba(20, 16, 12, 0.92) 70%);
+  color: #ffd9a8;
+  box-shadow: 0 0 0 1px rgba(255, 179, 92, 0.45), 0 0 26px rgba(255, 179, 92, 0.3);
+}
+
+.bento .eva-net__packet {
+  background: var(--cine-amber);
+  box-shadow: 0 0 10px var(--cine-amber);
+}
+
+/* Меньше движения — по настройке системы */
+@media (prefers-reduced-motion: reduce) {
+  .cine-edge, .cine-edge::after, .cine-sweep::before, .cine-grain::before, .cine-scan,
+  .cine-beacon, .cine-beacon::before,
+  .bento .eva-sos__btn, .bento .eva-sos__btn::before { animation: none; }
+}
+
+
+/* ==========================================================
+   Графика: глубже стекло, свет снизу, живые заголовки
+   ========================================================== */
+
+/* Стекло без backdrop-blur: карточки и так плотные, а размытие
+   поверх анимированной галактики пересчитывается каждый кадр */
+.bento .magic-bento__card {
+  -webkit-backdrop-filter: none;
+          backdrop-filter: none;
+}
+
+/* Тёплый отсвет снизу, как от дороги в свете фар — медленно «дышит» */
+.bento .magic-bento__card::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 70%;
+  z-index: 1;
+  border-radius: inherit;
+  background: radial-gradient(80% 100% at 20% 120%, rgba(255, 150, 60, 0.10), transparent 70%);
+  pointer-events: none;
+  animation: cine-breathe 7s ease-in-out infinite;
+  animation-delay: calc(var(--cine-i, 0) * -1.7s);
+}
+
+@keyframes cine-breathe {
+  0%, 100% { opacity: 0.5; }
+  50%      { opacity: 1; }
+}
+
+/* Заголовки карточек — с лёгким металлическим отливом */
+.bento .magic-bento__title {
+  background: linear-gradient(180deg, #ffffff 0%, #c9d2ea 100%);
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+}
+
+/* Чип иконки в шапке карточки — с янтарным подсветом изнутри */
+.bento .magic-bento__icon {
+  background: radial-gradient(circle at 50% 120%, rgba(255, 179, 92, 0.22), rgba(255, 255, 255, 0.04) 70%);
+  box-shadow: inset 0 0 0 1px rgba(255, 210, 160, 0.16), 0 0 14px -4px rgba(255, 179, 92, 0.35);
+}
+
+/* Активный шаг «Як це працює» и пройденные шаги */
+.bento .magic-bento__rail-fill {
+  box-shadow: 0 0 8px rgba(255, 179, 92, 0.8);
+}
+
+/* ==========================================================
+   Появление при входе на сайт
+   ========================================================== */
+
+/* Карточки «включаются» по очереди: из темноты и размытия,
+   с наклоном, как панели приборов при запуске двигателя */
+.bento .magic-bento[data-intro] .magic-bento__cell {
+  opacity: 0;
+  transform: perspective(900px) translate3d(0, 46px, 0) rotateX(16deg) scale(0.94);
+  filter: blur(10px) brightness(0.35);
+}
+
+.bento .magic-bento[data-intro] .magic-bento__cell[data-state='in'] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition:
+    opacity 700ms ease var(--mb-delay),
+    filter 1100ms cubic-bezier(0.22, 1, 0.36, 1) var(--mb-delay),
+    transform 1300ms cubic-bezier(0.16, 1, 0.3, 1) var(--mb-delay);
+}
+
+/* Полоса света прокатывается сверху вниз при «включении» */
+.cine-scan {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cine-scan::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 40%;
+  background: linear-gradient(180deg,
+    transparent 0%,
+    rgba(255, 200, 140, 0.05) 60%,
+    rgba(255, 225, 190, 0.35) 96%,
+    rgba(255, 245, 230, 0.9) 100%);
+  transform: translateY(-110%);
+  opacity: 0;
+}
+
+.magic-bento__cell[data-state='in'] .cine-scan::before {
+  animation: cine-scan 1400ms cubic-bezier(0.5, 0, 0.2, 1) calc(var(--mb-delay, 0ms) + 250ms) both;
+}
+
+@keyframes cine-scan {
+  0%   { transform: translateY(-110%); opacity: 1; }
+  80%  { opacity: 1; }
+  100% { transform: translateY(260%); opacity: 0; }
+}
+
+/* Кромка вспыхивает один раз в момент «включения» */
+.magic-bento__cell[data-state='in'] .cine-edge {
+  animation:
+    cine-orbit 9s linear calc(var(--cine-i) * -2.3s) infinite,
+    cine-edge-in 1600ms ease calc(var(--mb-delay, 0ms) + 300ms) both;
+}
+
+@keyframes cine-edge-in {
+  0%   { opacity: 0; }
+  35%  { opacity: 1; filter: brightness(2.2); }
+  100% { opacity: 1; filter: none; }
+}
+
+/* Когда блок за пределами экрана — всё на паузе (экономим батарею) */
+.bento.cine-paused *,
+.bento.cine-paused *::before,
+.bento.cine-paused *::after {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bento .magic-bento[data-intro] .magic-bento__cell { filter: none; transform: none; }
+  .bento .magic-bento__card::before { animation: none; }
+}
+
+/* Узкие телефоны: текст «Що таке Єва» помещается в карточку */
+@media (max-width: 420px) {
+  .bento .eva-about__text { font-size: 11px; line-height: 1.4; }
+}
+
+/* Слабое устройство (включается автоматически): убираем самое затратное,
+   оставляем статичную подсветку кромки */
+.perf-low .cine-grain,
+.perf-low .cine-sweep,
+.perf-low .bento .magic-bento__card::before {
+  display: none;
+}
+
+.perf-low .cine-edge,
+.perf-low .cine-edge::after {
+  animation: none !important;
+  --cine-a: 200deg;
+}

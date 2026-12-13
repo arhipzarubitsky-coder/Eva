@@ -1,0 +1,176 @@
+/* ---------- Карта покрытия (Map из Eldora UI → Украина) ---------- */
+.ua-map {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1000 / 669;
+  margin: 4px 0 2px;
+}
+.ua-map__svg,
+.ua-map__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.ua-map__dots--on   { fill: rgba(255, 179, 92, 0.5); }
+.ua-map__dots--front { fill: rgba(255, 106, 84, 0.42); }   /* прифронтові й прикордонні громади */
+.ua-map__dots--off   { fill: rgba(200, 212, 255, 0.09); }  /* тимчасово окуповані території */
+
+/* Верхние слои — отдельные композитные слои, чтобы анимация не перерисовывала точки */
+.ua-map__layer { pointer-events: none; will-change: transform; }
+
+/* Карта «проявляется» с запада на восток, когда попадает на экран */
+.ua-map__svg { clip-path: inset(0 100% 0 0); }
+.ua-map.is-live .ua-map__svg { clip-path: inset(0 0 0 0); transition: clip-path 1.6s cubic-bezier(.6, 0, .2, 1); }
+
+/* Маршруты эвакуаторов: тонкий пунктир и огонёк, который бежит по нему */
+.ua-route {
+  fill: none;
+  stroke: rgba(255, 226, 190, 0.5);
+  stroke-width: 2.4;
+  stroke-dasharray: 1 9;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity 0.8s ease 1.6s;
+}
+.ua-route__run {
+  fill: none;
+  stroke: #fff1dc;
+  stroke-width: 4.5;
+  filter: drop-shadow(0 0 6px #ffb35c);
+  stroke-linecap: round;
+  stroke-dasharray: 9 91;
+  stroke-dashoffset: 9;
+  opacity: 0;
+}
+.ua-map.is-live .ua-route { opacity: 1; }
+.ua-map.is-live .ua-route__run {
+  animation: ua-run 4.8s cubic-bezier(.45, 0, .55, 1) calc(2s + var(--r) * 1.2s) infinite;
+}
+@keyframes ua-run {
+  0%   { stroke-dashoffset: 9; opacity: 0; }
+  8%   { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { stroke-dashoffset: -100; opacity: 0; }
+}
+
+/* Волна от Киева по точкам: одна фигура под маской из точек — дёшево */
+.ua-map__wave {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  opacity: 0;
+}
+.ua-map.is-live .ua-map__wave { animation: ua-wave 6.5s cubic-bezier(.3, .1, .3, 1) 1.4s infinite; }
+@keyframes ua-wave {
+  0%   { transform: scale(0.02); opacity: 0; }
+  8%   { opacity: 1; }
+  70%  { opacity: 0.8; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+/* Маячки */
+.ua-map__pins { position: absolute; inset: 0; pointer-events: none; }
+.ua-pin {
+  --size: clamp(26px, 4.2vw, 36px);
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.ua-pin__body {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--size);
+  height: var(--size);
+  translate: -50% -95%;
+  opacity: 0;
+  scale: 0;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55));
+}
+.ua-pin__shape { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ua-pin__shadow { fill: rgba(0, 0, 0, 0.25); }
+.ua-pin__fill { fill: #ffb35c; }
+.ua-pin__ico {
+  position: absolute;
+  top: 11%;
+  left: 18.5%;
+  display: grid;
+  width: 63%;
+  height: 63%;
+  place-items: center;
+  border-radius: 50%;
+  color: #ffd29a;
+  background: #141826;
+}
+.ua-pin__ico svg { width: 58%; height: 58%; }
+.ua-pin__label {
+  position: absolute;
+  left: 0;
+  top: 6px;
+  translate: -50% 0;
+  font-size: 11px;
+  line-height: 1;
+  white-space: nowrap;
+  color: rgba(238, 241, 248, 0.8);
+  text-shadow: 0 1px 6px #000;
+  opacity: 0;
+  transition: opacity 0.5s ease calc(var(--delay) + 0.5s);
+}
+.ua-pin__pulse {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 26px;
+  height: 10px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 179, 92, 0.8);
+  opacity: 0;
+}
+
+/* Падение маячка — как в оригинале: y −20 → 0 → 4 → 0, scale .75 → 1 */
+.ua-map.is-live .ua-pin__body {
+  animation:
+    ua-drop 0.6s ease-out var(--delay) both,
+    ua-hop 7s ease-in-out calc(2.4s + var(--i) * 1.15s) infinite;
+}
+.ua-map.is-live .ua-pin__label { opacity: 1; }
+.ua-map.is-live .ua-pin__pulse { animation: ua-pulse 7s ease-out calc(2.4s + var(--i) * 1.15s + 0.25s) infinite; }
+
+@keyframes ua-drop {
+  0%   { opacity: 0; scale: 0.75; transform: translateY(-20px); }
+  45%  { opacity: 1; transform: translateY(0); }
+  70%  { transform: translateY(4px); }
+  100% { opacity: 1; scale: 1; transform: translateY(0); }
+}
+/* по очереди: маячок подпрыгивает — «эвакуатор выехал» */
+@keyframes ua-hop {
+  0%, 8%, 100% { transform: translateY(0); }
+  3%           { transform: translateY(-7px); }
+  5.5%         { transform: translateY(1px); }
+}
+@keyframes ua-pulse {
+  0%      { opacity: 0.9; scale: 0.4; }
+  14%     { opacity: 0; scale: 2.4; }
+  100%    { opacity: 0; scale: 2.4; }
+}
+
+.ua-map.is-paused .ua-route__run,
+.ua-map.is-paused .ua-map__wave,
+.ua-map.is-paused .ua-pin__body,
+.ua-map.is-paused .ua-pin__pulse { animation-play-state: paused; }
+
+/* Слабое устройство: выключаем только волну (она под маской), маршруты и маячки лёгкие — остаются */
+body.perf-low .ua-map__wave-layer { display: none; }
+
+@media (max-width: 560px) {
+  .ua-pin__label { font-size: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ua-map.is-live .ua-map__wave, .ua-map.is-live .ua-pin__pulse, .ua-map.is-live .ua-route__run { animation: none; }
+  .ua-map__svg, .ua-map.is-live .ua-map__svg { clip-path: none; transition: none; }
+  .ua-map.is-live .ua-pin__body { animation: none; opacity: 1; scale: 1; }
+}
