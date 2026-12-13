@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="bell-toggle.css">
   <link rel="stylesheet" href="sections.css">
   <link rel="stylesheet" href="ua-map.css">
+  <link rel="stylesheet" href="extras.css">
 </head>
 <body>
   <div class="loader">
@@ -31,6 +32,12 @@
   <!-- Шапка с меню -->
   <header class="site-header">
     <!-- Кнопка уведомлений (BellToggle) -->
+    <!-- Действия шапки (ТЗ, разд. 6): телефон, вход в кабинет, оформление -->
+    <div class="head-actions">
+      <a class="head-phone" href="tel:+380000000000"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.83 16.57a1 1 0 0 0 1.21-.3l.36-.47A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.47.35a1 1 0 0 0-.29 1.23 14 14 0 0 0 6.39 6.39"/></svg><span>+380 00 000 00 00</span></a>
+      <button class="btn btn--ghost btn--sm" type="button" data-login><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Увійти</span></button>
+      <a class="btn btn--amber btn--sm" href="#pricing" data-to-pricing>Оформити підписку</a>
+    </div>
     <div class="bell-slot"></div>
     <!-- Мова: українська / російська -->
     <button class="lang-toggle" type="button" aria-label="Мова сайту: українська. Перемкнути на російську">
@@ -41,6 +48,11 @@
         <span></span><span></span><span></span>
       </button>
       <div class="nav-panel"></div>
+      <div class="nav-extra">
+        <a class="head-phone" href="tel:+380000000000"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.83 16.57a1 1 0 0 0 1.21-.3l.36-.47A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.47.35a1 1 0 0 0-.29 1.23 14 14 0 0 0 6.39 6.39"/></svg><span>+380 00 000 00 00</span></a>
+        <button class="btn btn--ghost btn--sm" type="button" data-login><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Увійти</span></button>
+        <a class="btn btn--amber btn--sm" href="#pricing" data-to-pricing>Оформити підписку</a>
+      </div>
     </div>
   </header>
 
@@ -160,6 +172,7 @@
             <li class="perk"><span class="perk__ico"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><span><b>СТО й автосалони</b>Бачите привезених клієнтів і комісії, задаєте знижки для підписників.</span></li>
             <li class="perk"><span class="perk__ico"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span><span><b>Власники евакуаторів</b>Отримуєте заявки, керуєте машинами й водіями, бачите виплати та рейтинг.</span></li>
           </ul>
+          <a class="btn btn--ghost terms-btn" href="#" data-soon><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Завантажити умови партнерства (PDF)</a>
         </div>
         <form class="panel form reveal" style="--d:1" data-form="partner" novalidate>
           <div class="seg" role="radiogroup" aria-label="Хто ви">
@@ -214,14 +227,14 @@
         <p class="footer__muted">Підписка на евакуацію авто по всій Україні.</p>
       </div>
       <nav class="footer__links" aria-label="Документи">
-        <a href="#" data-soon>Публічна оферта</a>
-        <a href="#" data-soon>Архів оферти</a>
-        <a href="#" data-soon>Конфіденційність і cookie</a>
+        <a href="offer.html">Публічна оферта</a>
+        <a href="offer.html#archive">Архів оферти</a>
+        <a href="privacy.html">Конфіденційність і cookie</a>
       </nav>
       <div class="footer__apps">
         <span class="footer__muted">Застосунок скоро</span>
-        <span class="store">App Store</span>
-        <span class="store">Google Play</span>
+        <a class="store" href="soon.html">App Store</a>
+        <a class="store" href="soon.html">Google Play</a>
       </div>
     </div>
     <div class="container footer__legal">
@@ -237,7 +250,7 @@
       <ol class="order__steps" aria-label="Кроки">
         <li data-step-dot="1" aria-current="step">Замовлення</li>
         <li data-step-dot="2">Оплата</li>
-        <li data-step-dot="3">Готово</li>
+        <li data-step-dot="3">Результат</li>
       </ol>
 
       <section class="order__step" data-step="1">
@@ -259,6 +272,7 @@
           <button type="button" role="radio" aria-checked="true" data-pay="card">Картка Visa / Mastercard</button>
           <button type="button" role="radio" aria-checked="false" data-pay="wallet">Apple Pay / Google Pay</button>
           <button type="button" role="radio" aria-checked="false" data-pay="parts">Monobank «Оплата частинами»</button>
+          <button type="button" role="radio" aria-checked="false" data-pay="installment" hidden>Розстрочка банків (річний тариф)</button>
           <button type="button" role="radio" aria-checked="false" data-pay="invoice">Рахунок для юросіб</button>
           <button type="button" role="radio" aria-checked="false" data-pay="manager">Через менеджера</button>
         </div>
@@ -270,16 +284,151 @@
       </section>
 
       <section class="order__step" data-step="3" hidden>
-        <div class="order__done">
-          <span class="order__badge" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-          <h2 class="order__title">Заявку прийнято</h2>
+        <div class="order__done" data-state="pending">
+          <span class="order__badge" aria-hidden="true">
+            <svg class="st-paid" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <svg class="st-pending" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <svg class="st-error" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </span>
+          <h2 class="order__title" data-done-title>Очікує оплату</h2>
           <p class="order__text" data-done-text></p>
-          <button class="btn btn--amber btn--wide" type="button" data-close>Добре</button>
+          <button class="btn btn--amber btn--wide" type="button" data-check>Перевірити оплату</button>
+          <button class="btn btn--amber btn--wide" type="button" data-retry hidden>Спробувати ще раз</button>
+          <button class="btn btn--ghost btn--wide" type="button" data-close>Закрити</button>
+          <p class="order__demo">Демо: оплата поки не проводиться, статус показано для перегляду дизайну.</p>
         </div>
       </section>
     </form>
   </dialog>
 
+  <!-- Закреплённая кнопка SOS (ТЗ, разд. 8): самый заметный элемент экрана -->
+  <button class="sos-fab" type="button" data-sos aria-label="SOS: викликати евакуатор"><span>SOS</span></button>
+
+  <!-- Виклик евакуатора: 2 кроки (демо без сервера) -->
+  <dialog class="dlg sos-dlg" aria-labelledby="sos-title">
+    <form class="order__box panel" method="dialog" novalidate>
+      <button class="order__close" type="button" aria-label="Закрити" data-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      <section class="order__step" data-sos-step="1">
+        <h2 class="order__title" id="sos-title">Викликати евакуатор</h2>
+        <p class="order__text">Диспетчер побачить вашу точку на карті й одразу призначить евакуатор.</p>
+        <button class="btn btn--ghost btn--wide" type="button" data-geo><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>Визначити моє місцезнаходження</span></button>
+        <p class="sos-geo" data-geo-out role="status" aria-live="polite"></p>
+        <label class="field"><span class="field__label">Адреса або орієнтир</span><input class="field__input" name="place" placeholder="Місто, вулиця, кілометр траси"></label>
+        <div class="field-row">
+          <label class="field"><span class="field__label">Телефон</span><input class="field__input" name="phone" type="tel" inputmode="tel" placeholder="+380" required></label>
+          <label class="field"><span class="field__label">Держномер</span><input class="field__input" name="plate" placeholder="AA 0000 AA" required></label>
+        </div>
+        <div class="seg sos-kind" role="radiogroup" aria-label="Що сталося">
+          <button type="button" role="radio" aria-checked="true" data-value="breakdown">Поломка</button>
+          <button type="button" role="radio" aria-checked="false" data-value="crash">ДТП</button>
+          <button type="button" role="radio" aria-checked="false" data-value="other">Інше</button>
+        </div>
+        <button class="btn btn--sos btn--wide" type="button" data-sos-send>Викликати евакуатор</button>
+        <p class="form__status" role="status" aria-live="polite"></p>
+        <a class="sos-call" href="tel:+380000000000">Або зателефонуйте диспетчеру: +380 00 000 00 00</a>
+      </section>
+      <section class="order__step" data-sos-step="2" hidden>
+        <h2 class="order__title">Заявку передано диспетчеру</h2>
+        <ol class="sos-track">
+          <li class="is-done">Заявку отримано</li>
+          <li class="is-now">Диспетчер призначає евакуатор</li>
+          <li>Евакуатор їде до вас</li>
+          <li>Доставка у ваш СТО</li>
+        </ol>
+        <p class="order__text">Залишайтеся біля авто. Диспетчер зателефонує протягом хвилини.</p>
+        <button class="btn btn--ghost btn--wide" type="button" data-close>Закрити</button>
+        <p class="order__demo">Демо: заявка поки не надсилається, статуси показано для перегляду дизайну.</p>
+      </section>
+    </form>
+  </dialog>
+
+  <!-- Вхід у кабінет: телефон → SMS-код (демо) -->
+  <dialog class="dlg login-dlg" aria-labelledby="login-title">
+    <form class="order__box panel" method="dialog" novalidate>
+      <button class="order__close" type="button" aria-label="Закрити" data-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      <section class="order__step" data-login-step="1">
+        <h2 class="order__title" id="login-title">Вхід у кабінет</h2>
+        <p class="order__text">Надішлемо SMS із кодом на номер, який ви вказали під час оформлення.</p>
+        <label class="field"><span class="field__label">Телефон</span><input class="field__input" name="phone" type="tel" inputmode="tel" placeholder="+380" required></label>
+        <button class="btn btn--amber btn--wide" type="button" data-send-code>Отримати код</button>
+        <p class="form__status" role="status" aria-live="polite"></p>
+      </section>
+      <section class="order__step" data-login-step="2" hidden>
+        <h2 class="order__title">Введіть код із SMS</h2>
+        <p class="order__text" data-code-to></p>
+        <div class="otp" data-otp>
+          <input class="field__input" inputmode="numeric" maxlength="1" aria-label="Цифра 1">
+          <input class="field__input" inputmode="numeric" maxlength="1" aria-label="Цифра 2">
+          <input class="field__input" inputmode="numeric" maxlength="1" aria-label="Цифра 3">
+          <input class="field__input" inputmode="numeric" maxlength="1" aria-label="Цифра 4">
+        </div>
+        <button class="btn btn--amber btn--wide" type="button" data-verify>Увійти</button>
+        <p class="form__status" role="status" aria-live="polite"></p>
+        <p class="order__demo">Демо: підійде будь-який код із 4 цифр.</p>
+      </section>
+    </form>
+  </dialog>
+
+  <!-- Особистий кабінет (ТЗ, разд. 9): макет з демо-даними -->
+  <dialog class="dlg cabinet" aria-labelledby="cab-title">
+    <div class="cabinet__box">
+      <header class="cabinet__head">
+        <div>
+          <span class="cabinet__brand">Єва</span>
+          <h2 class="cabinet__title" id="cab-title">Мій кабінет</h2>
+        </div>
+        <div class="cabinet__actions">
+          <button class="btn btn--ghost btn--sm" type="button" data-logout>Вийти</button>
+          <button class="order__close" type="button" aria-label="Закрити" data-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        </div>
+      </header>
+      <p class="order__demo cabinet__demo">Демо-дані: кабінет запрацює разом із сервером.</p>
+      <div class="cabinet__grid">
+        <section class="cab-card cab-card--status">
+          <span class="cab-card__label">Підписка</span>
+          <div class="cab-status"><i class="cab-status__dot"></i><span>Активна</span></div>
+          <p class="cab-plan">Розширений · 499 ₴ на місяць</p>
+          <div class="cab-progress" style="--p:.62"><span></span></div>
+          <p class="cab-muted">Наступне списання 12 січня. Нагадаємо за 3 дні.</p>
+          <label class="cab-switch"><input type="checkbox" checked><span class="cab-switch__ui"></span><span>Автопродовження</span></label>
+        </section>
+        <section class="cab-card cab-card--sos">
+          <span class="cab-card__label">Швидкий виклик</span>
+          <button class="cab-sos" type="button" data-sos><span>SOS</span></button>
+          <p class="cab-muted">Евакуацій цього року: 1 з 3</p>
+        </section>
+        <section class="cab-card">
+          <span class="cab-card__label">Моє авто</span>
+          <p class="cab-plate">AA 1234 BB</p>
+          <p class="cab-muted">Toyota Camry · VIN не вказано</p>
+          <p class="cab-muted">Заміна авто доступна з 1 березня</p>
+        </section>
+        <section class="cab-card">
+          <span class="cab-card__label">Платежі</span>
+          <ul class="cab-list">
+            <li><span>12 грудня</span><b>499 ₴</b><em class="ok">Оплачено</em></li>
+            <li><span>12 листопада</span><b>499 ₴</b><em class="ok">Оплачено</em></li>
+            <li><span>12 жовтня</span><b>1 497 ₴</b><em class="ok">Оплачено</em></li>
+          </ul>
+        </section>
+        <section class="cab-card cab-card--wide">
+          <span class="cab-card__label">Історія викликів</span>
+          <ul class="cab-list">
+            <li><span>3 листопада · Київ, просп. Перемоги</span><b>18 км</b><em class="ok">Закрито</em></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Cookie-банер (ТЗ, разд. 14) -->
+  <div class="cookie" role="dialog" aria-live="polite" aria-label="Cookie" hidden>
+    <p>Ми використовуємо cookie, щоб сайт працював і ми бачили, що покращити. <a href="privacy.html">Докладніше</a></p>
+    <div class="cookie__btns">
+      <button class="btn btn--ghost btn--sm" type="button" data-cookie="necessary">Лише необхідні</button>
+      <button class="btn btn--amber btn--sm" type="button" data-cookie="all">Прийняти</button>
+    </div>
+  </div>
 
   <script src="light-rays.js"></script>
   <script src="tech-text.js"></script>
@@ -294,6 +443,7 @@
   <script src="ua-map-data.js"></script>
   <script src="ua-map.js"></script>
   <script src="sections.js"></script>
+  <script src="extras.js"></script>
   <script src="script.js"></script>
   <script src="i18n.js"></script>
 </body>

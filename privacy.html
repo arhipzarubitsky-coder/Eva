@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конфіденційність і cookie — Єва</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="sections.css">
+  <link rel="stylesheet" href="extras.css">
+  <link rel="stylesheet" href="page.css">
+</head>
+<body class="entered page-doc">
+  <header class="page-top">
+    <a class="page-brand" href="index.html" aria-label="Єва — на головну">Єва</a>
+    <div class="page-top__right">
+      <a class="page-back" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>На головну</span></a>
+      <button class="lang-toggle" type="button" aria-label="Мова сайту: українська. Перемкнути на російську"><span data-l="uk">UA</span><span data-l="ru">RU</span></button>
+    </div>
+  </header>
+  <main class="page-main">
+    <article class="doc container narrow">
+      <h1 class="doc__title">Політика конфіденційності й cookie</h1>
+      <p class="doc__meta">Версія 1.0 · відповідно до Закону України «Про захист персональних даних»</p>
+      <p class="doc__note">Чернетка структури. Остаточний текст підготує юрист після реєстрації юрособи.</p>
+      <section class="doc__sec"><h2>Які дані ми збираємо</h2><p>Телефон, держномер і VIN авто, геолокацію під час виклику евакуатора, історію платежів. Дані карток ми не зберігаємо.</p></section>
+      <section class="doc__sec"><h2>Навіщо</h2><p>Щоб оформити підписку, прийняти оплату, приїхати до вас за викликом і повідомити про статус.</p></section>
+      <section class="doc__sec"><h2>Ваші права</h2><p>Ви можете отримати копію своїх даних, виправити їх або попросити видалити.</p></section>
+      <section class="doc__sec"><h2>Cookie</h2><p>Необхідні cookie потрібні, щоб сайт працював. Аналітичні вмикаються лише з вашої згоди.</p>
+        <button class="btn btn--ghost btn--sm" type="button" data-cookie-reset>Змінити налаштування cookie</button></section>
+    </article>
+  </main>
+  <footer class="page-foot">
+    <span>© 2026 Єва</span>
+    <nav aria-label="Документи"><a href="offer.html">Публічна оферта</a><a href="privacy.html">Конфіденційність і cookie</a></nav>
+  </footer>
+  <div class="cookie" role="dialog" aria-live="polite" aria-label="Cookie" hidden>
+    <p>Ми використовуємо cookie, щоб сайт працював і ми бачили, що покращити. <a href="privacy.html">Докладніше</a></p>
+    <div class="cookie__btns">
+      <button class="btn btn--ghost btn--sm" type="button" data-cookie="necessary">Лише необхідні</button>
+      <button class="btn btn--amber btn--sm" type="button" data-cookie="all">Прийняти</button>
+    </div>
+  </div>
+  <script src="extras.js"></script>
+  <script src="page.js"></script>
+  <script src="i18n.js"></script>
+</body>
+</html>

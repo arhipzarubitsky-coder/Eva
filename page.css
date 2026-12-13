@@ -1,0 +1,168 @@
+/* ---------- Отдельные страницы: тот же язык, без тяжёлого фона ---------- */
+body.page-doc {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  color: var(--eva-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background:
+    radial-gradient(900px 500px at 80% -10%, rgba(var(--eva-amber-rgb), 0.08), transparent 60%),
+    radial-gradient(800px 600px at 0% 100%, rgba(120, 140, 220, 0.07), transparent 60%),
+    #000;
+}
+.page-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px clamp(16px, 4vw, 32px);
+}
+.page-brand { font: 600 22px/1 "Unbounded", system-ui, sans-serif; color: var(--eva-text); text-decoration: none; letter-spacing: -0.02em; }
+.page-top__right { display: flex; align-items: center; gap: 12px; }
+.page-top .lang-toggle { position: static; }
+.page-back { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; color: rgba(238, 241, 248, 0.8); text-decoration: none; }
+.page-back:hover { color: var(--eva-amber); }
+.page-main { flex: 1; padding: clamp(24px, 5vw, 64px) 0; }
+.page-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 20px;
+  padding: 18px clamp(16px, 4vw, 32px);
+  border-top: 1px solid var(--eva-line);
+  font-size: 12.5px;
+  color: rgba(222, 228, 242, 0.45);
+}
+.page-foot nav { display: flex; gap: 16px; }
+.page-foot a { color: rgba(222, 228, 242, 0.7); text-decoration: none; }
+.page-foot a:hover { color: var(--eva-amber); }
+
+/* Документ */
+.doc { animation: doc-in 0.7s cubic-bezier(.16, 1, .3, 1); }
+@keyframes doc-in { from { opacity: 0; translate: 0 14px; filter: blur(6px); } }
+.doc__title { margin: 0 0 10px; font: 600 clamp(22px, 6.4vw, 40px)/1.15 "Unbounded", system-ui, sans-serif; letter-spacing: -0.02em; overflow-wrap: anywhere; hyphens: auto; }
+.doc__meta { margin: 0 0 18px; font-size: 13.5px; color: var(--eva-muted); }
+.doc__meta a, .doc__sec a { color: var(--eva-amber); }
+.doc__lead { max-width: 560px; margin: 0 0 24px; font-size: 16px; line-height: 1.6; color: var(--eva-muted); }
+.doc__note {
+  margin: 0 0 24px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  color: var(--eva-amber);
+  background: rgba(var(--eva-amber-rgb), 0.07);
+  box-shadow: inset 0 0 0 1px rgba(var(--eva-amber-rgb), 0.25);
+}
+.doc__toc { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 28px; }
+.doc__toc a {
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: rgba(238, 241, 248, 0.85);
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px var(--eva-line);
+}
+.doc__toc a:hover { box-shadow: inset 0 0 0 1px rgba(var(--eva-amber-rgb), 0.5); }
+.doc__sec {
+  margin-bottom: 10px;
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: var(--eva-glass);
+  box-shadow: var(--eva-glass-shadow);
+  scroll-margin-top: 20px;
+}
+.doc__sec h2 { margin: 0 0 8px; font: 600 17px/1.3 "Unbounded", system-ui, sans-serif; }
+.doc__sec p { margin: 0 0 12px; font-size: 15px; line-height: 1.65; color: rgba(222, 228, 242, 0.78); }
+.doc__sec p:last-child { margin-bottom: 0; }
+.doc__muted { font-size: 13.5px !important; color: var(--eva-muted) !important; }
+.doc__archive { display: grid; gap: 8px; margin: 4px 0 12px; padding: 0; list-style: none; }
+.doc__archive li { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; font-size: 14px; }
+.doc__archive em { font-style: normal; color: var(--eva-amber); }
+
+/* 404 */
+.nf { display: grid; justify-items: start; padding-top: 4vh; }
+.nf__code { display: flex; align-items: center; gap: 0.1em; margin-bottom: 10px; font: 600 clamp(84px, 16vw, 160px)/1 "Unbounded", system-ui, sans-serif; letter-spacing: -0.04em; }
+.nf__beacon {
+  position: relative;
+  display: inline-block;
+  width: 0.62em;
+  height: 0.62em;
+  margin: 0 0.06em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffd29a, #ffb35c 55%, #c9742a);
+  box-shadow: 0 0 40px rgba(var(--eva-amber-rgb), 0.55);
+}
+.nf__beacon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid rgba(var(--eva-amber-rgb), 0.7);
+  animation: sos-ring 2.4s ease-out infinite;
+}
+
+/* «Застосунок скоро» */
+.soon { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
+.soon__form { max-width: 440px; }
+.soon__stores { display: flex; gap: 8px; margin-top: 16px; }
+.phone {
+  justify-self: center;
+  width: min(270px, 70vw);
+  aspect-ratio: 9 / 19;
+  padding: 10px;
+  border-radius: 42px;
+  background: linear-gradient(160deg, #2a2f40, #0e1018);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.1), 0 40px 80px -30px rgba(0, 0, 0, 0.9), 0 0 80px -20px rgba(var(--eva-amber-rgb), 0.25);
+  animation: phone-float 6s ease-in-out infinite;
+}
+@keyframes phone-float { 50% { translate: 0 -10px; } }
+.phone__screen {
+  display: grid;
+  height: 100%;
+  justify-items: center;
+  align-content: center;
+  gap: 14px;
+  border-radius: 34px;
+  background: radial-gradient(120% 70% at 50% 0%, rgba(var(--eva-amber-rgb), 0.1), transparent 60%), #07080d;
+  text-align: center;
+}
+.phone__brand { font: 600 20px/1 "Unbounded", system-ui, sans-serif; }
+.phone__status { font-size: 12px; color: #9fe3aa; }
+.phone__sos {
+  position: relative;
+  display: grid;
+  width: 120px;
+  height: 120px;
+  margin: 18px 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  font: 700 22px/1 "Unbounded", system-ui, sans-serif;
+  color: #fff;
+  background: radial-gradient(circle at 35% 30%, #ff7a6a, #e8261b 55%, #a8140c);
+  box-shadow: 0 16px 40px -10px rgba(232, 38, 27, 0.8);
+}
+.phone__sos::before, .phone__sos::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 74, 61, 0.7);
+  animation: sos-ring 2.6s ease-out infinite;
+}
+.phone__sos::after { animation-delay: 1.3s; }
+.phone__hint { max-width: 160px; font-size: 11.5px; line-height: 1.4; color: var(--eva-muted); }
+
+@media (max-width: 760px) {
+  .soon { grid-template-columns: 1fr; }
+  .phone { order: -1; width: min(220px, 60vw); }
+  .page-back span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .doc, .phone, .phone__sos::before, .phone__sos::after, .nf__beacon::after { animation: none; }
+}
+
+/* поле email не вылезает за панель на узком экране */
+.soon > *, .soon__form { min-width: 0; }
+.soon__form .field, .soon__form .field__input { width: 100%; min-width: 0; box-sizing: border-box; }

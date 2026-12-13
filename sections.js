@@ -324,6 +324,7 @@
     $$('.form__status', box).forEach(s => { s.textContent = ''; s.className = 'form__status'; });
     plan = Number.isFinite(i) ? i : 0;
     plans.select($$('.plan', plansBox)[plan]);
+    $('.pay [data-pay="installment"]', dlg).hidden = period() !== 'year';
     pays.select($('.pay [data-pay="card"]', dlg));
     goStep(1);
     if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
@@ -347,6 +348,23 @@
     if (validate($('.order__step[data-step="1"]', dlg), $('.order__step[data-step="1"] .form__status', dlg))) goStep(2);
   });
   $('[data-back]', dlg).addEventListener('click', () => goStep(1));
+  // Шаг 3 (ТЗ, разд. 7): «Оплачено», «Очікує оплату» или «Помилка» и кнопка «Перевірити оплату».
+  // Сервера пока нет — статусы показываем для дизайна; ?pay=error покажет экран ошибки.
+  const done = $('.order__done', dlg);
+  function setState(state) {
+    const t = PLANS[plan].name;
+    const plate = box.plate.value.trim().toUpperCase();
+    const manual = pay === 'manager' || pay === 'invoice';
+    done.dataset.state = state;
+    $('[data-done-title]', dlg).textContent = { paid: 'Оплачено', pending: 'Очікує оплату', error: 'Помилка оплати' }[state];
+    $('[data-done-text]', dlg).textContent =
+      state === 'paid' ? `Тариф «${t}» для ${plate}. Захист почне діяти через 3 доби. Ми надішлемо SMS із датою активації.`
+      : state === 'error' ? 'Платіж не пройшов. Перевірте дані картки або оберіть інший спосіб оплати.'
+      : manual ? `Тариф «${t}» для ${plate}. Менеджер звʼяжеться з вами, щоб ${pay === 'invoice' ? 'надіслати рахунок' : 'узгодити оплату'}. Захист почне діяти через 3 доби після оплати.`
+      : `Тариф «${t}» для ${plate}. Завершіть оплату на сторінці платіжної системи, потім перевірте статус.`;
+    $('[data-check]', dlg).hidden = state !== 'pending' || manual;
+    $('[data-retry]', dlg).hidden = state !== 'error';
+  }
   $('[data-pay-go]', dlg).addEventListener('click', e => {
     const btn = e.currentTarget;
     btn.disabled = true;
@@ -354,12 +372,19 @@
     setTimeout(() => {
       btn.disabled = false;
       btn.textContent = 'Оплатити';
-      const t = PLANS[plan].name;
-      const plate = box.plate.value.trim().toUpperCase();
-      $('[data-done-text]', dlg).textContent = (pay === 'manager' || pay === 'invoice')
-        ? `Тариф «${t}» для ${plate}. Менеджер звʼяжеться з вами, щоб ${pay === 'invoice' ? 'надіслати рахунок' : 'узгодити оплату'}. Захист почне діяти через 3 доби після оплати.`
-        : `Тариф «${t}» для ${plate}. Захист почне діяти через 3 доби. Ми надішлемо SMS із датою активації.`;
+      setState('pending');
       goStep(3);
     }, reduce ? 0 : 900);
   });
+  $('[data-check]', dlg).addEventListener('click', e => {
+    const btn = e.currentTarget;
+    btn.disabled = true;
+    btn.textContent = 'Перевіряємо…';
+    setTimeout(() => {
+      btn.disabled = false;
+      btn.textContent = 'Перевірити оплату';
+      setState(new URLSearchParams(location.search).get('pay') === 'error' ? 'error' : 'paid');
+    }, reduce ? 0 : 1100);
+  });
+  $('[data-retry]', dlg).addEventListener('click', () => goStep(2));
 })();

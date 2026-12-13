@@ -1,0 +1,311 @@
+/* ---------- Недостающие по ТЗ элементы: шапка, SOS, вход, кабинет, cookie ---------- */
+
+.btn--sm { min-height: 38px; padding: 0 14px; border-radius: 12px; font-size: 13px; }
+.btn svg { flex: none; }
+
+/* Действия шапки: рядом с «Єва» */
+.head-actions {
+  position: absolute;
+  top: 5px;
+  left: 112px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+  transition: opacity 0.25s ease;
+}
+.head-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 6px;
+  min-height: 38px;
+  font-size: 13.5px;
+  color: rgba(238, 241, 248, 0.86);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.head-phone svg { color: var(--eva-amber); }
+.head-phone:hover { color: #fff; }
+.head-phone:focus-visible { outline: 2px solid var(--eva-amber); outline-offset: 2px; border-radius: 8px; }
+.site-header:has(.nav-wrap.open) .head-actions { opacity: 0; pointer-events: none; }
+
+/* Те же действия в раскрытом меню на телефоне */
+.nav-extra { display: none; }
+
+@media (max-width: 1180px) { .head-actions .head-phone span { display: none; } }
+@media (max-width: 860px) {
+  .head-actions { display: none; }
+  .nav-wrap.open .nav-extra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    max-width: calc(100vw - 40px);
+    margin-top: 8px;
+    padding: 10px;
+    border-radius: 22px;
+    background: linear-gradient(180deg, #232838, #191d2a);
+    box-shadow: inset 0 0 0 1px rgba(var(--eva-amber-rgb), 0.22), 0 18px 40px -20px rgba(0, 0, 0, 0.9);
+    pointer-events: auto;
+    animation: extra-in 0.35s cubic-bezier(.16, 1, .3, 1) 0.1s both;
+  }
+  .nav-extra .head-phone { width: 100%; }
+  .nav-extra .btn { flex: 1; }
+}
+@keyframes extra-in { from { opacity: 0; translate: 0 -8px; } }
+
+/* ---------- Закреплённая кнопка SOS ---------- */
+.sos-fab {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 39;
+  display: grid;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  font: 700 14px/1 "Unbounded", system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: radial-gradient(circle at 35% 30%, #ff7a6a, #e8261b 55%, #a8140c);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -6px 14px rgba(0, 0, 0, 0.25),
+    0 10px 30px -8px rgba(232, 38, 27, 0.75);
+  cursor: pointer;
+  transition: scale 0.35s cubic-bezier(.34, 1.56, .64, 1), opacity 0.3s ease, bottom 0.35s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Кольца-сигнал расходятся от кнопки (только transform и opacity) */
+.sos-fab::before,
+.sos-fab::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 74, 61, 0.7);
+  animation: sos-ring 2.6s ease-out infinite;
+  pointer-events: none;
+}
+.sos-fab::after { animation-delay: 1.3s; }
+@keyframes sos-ring { from { scale: 1; opacity: 0.9; } to { scale: 1.9; opacity: 0; } }
+.sos-fab:hover { scale: 1.06; }
+.sos-fab:active { scale: 0.94; }
+.sos-fab:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.sos-fab.is-hidden { scale: 0.3; opacity: 0; pointer-events: none; }
+.sos-fab.is-hidden::before, .sos-fab.is-hidden::after { animation: none; }
+body.nav-open .sos-fab { opacity: 0; pointer-events: none; }
+/* на широком экране баннер слева, кнопка справа — не мешают; на узком баннер во всю ширину, кнопку поднимаем над ним */
+@media (max-width: 520px) {
+  body.cookie-on .sos-fab { bottom: calc(max(18px, env(safe-area-inset-bottom)) + 178px); }
+}
+
+.btn--sos {
+  color: #fff;
+  background: linear-gradient(180deg, #ff5a4a, #d21f14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 30px -10px rgba(232, 38, 27, 0.8);
+}
+.btn--sos:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 14px 36px -10px rgba(232, 38, 27, 0.95); }
+.sos-geo { min-height: 1.2em; margin: -4px 0 0; font-size: 13px; color: var(--eva-muted); }
+.sos-call { font-size: 13.5px; color: rgba(238, 241, 248, 0.8); text-align: center; text-decoration: none; }
+.sos-call:hover { color: var(--eva-amber); }
+
+/* Статусы заявки */
+.sos-track { display: grid; gap: 0; margin: 4px 0; padding: 0; list-style: none; }
+.sos-track li {
+  position: relative;
+  padding: 0 0 18px 30px;
+  font-size: 14px;
+  color: rgba(222, 228, 242, 0.45);
+}
+.sos-track li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgba(222, 228, 242, 0.3);
+}
+.sos-track li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 7.5px;
+  top: 20px;
+  bottom: 2px;
+  width: 1px;
+  background: rgba(222, 228, 242, 0.15);
+}
+.sos-track li.is-done { color: var(--eva-text); }
+.sos-track li.is-done::before { background: var(--eva-amber); box-shadow: none; }
+.sos-track li.is-now { color: var(--eva-text); }
+.sos-track li.is-now::before { box-shadow: inset 0 0 0 4px var(--eva-amber); animation: now-pulse 1.6s ease-in-out infinite; }
+@keyframes now-pulse { 50% { box-shadow: inset 0 0 0 4px var(--eva-amber), 0 0 0 6px rgba(var(--eva-amber-rgb), 0.18); } }
+
+/* ---------- Оплата: результат ---------- */
+.order__done .order__badge svg { display: none; }
+.order__done[data-state="paid"] .st-paid,
+.order__done[data-state="pending"] .st-pending,
+.order__done[data-state="error"] .st-error { display: block; }
+.order__done[data-state="pending"] .order__badge {
+  color: var(--eva-amber);
+  background: rgba(var(--eva-amber-rgb), 0.1);
+  box-shadow: inset 0 0 0 1.5px rgba(var(--eva-amber-rgb), 0.6);
+}
+.order__done[data-state="pending"] .st-pending { animation: spin-slow 6s linear infinite; }
+@keyframes spin-slow { to { rotate: 360deg; } }
+.order__done[data-state="error"] .order__badge {
+  color: #fff;
+  background: linear-gradient(180deg, #ff6a5a, #d21f14);
+  box-shadow: 0 0 0 8px rgba(255, 74, 61, 0.12), 0 0 40px rgba(255, 74, 61, 0.45);
+}
+.order__done .btn { margin-top: 2px; }
+.order__done[data-state] .order__badge { animation: badge-pop 0.6s cubic-bezier(.34, 1.56, .64, 1); }
+.order__demo { margin: 2px 0 0; font-size: 12px; line-height: 1.45; color: rgba(222, 228, 242, 0.4); text-align: center; }
+
+/* ---------- Вход: код из SMS ---------- */
+.otp { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.otp .field__input {
+  min-height: 58px;
+  padding: 0;
+  text-align: center;
+  font: 600 22px/1 "Unbounded", system-ui, sans-serif;
+}
+
+/* ---------- Кабинет ---------- */
+dialog.cabinet {
+  width: min(980px, calc(100% - 24px));
+  max-height: calc(100svh - 24px);
+}
+.cabinet__box {
+  max-height: calc(100svh - 24px);
+  overflow-y: auto;
+  padding: clamp(18px, 3vw, 28px);
+  border-radius: 24px;
+  background: linear-gradient(180deg, #1a1e2c, #0f121b);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), inset 0 0 0 1px rgba(var(--eva-amber-rgb), 0.2), 0 40px 80px -20px rgba(0, 0, 0, 0.9);
+}
+dialog.cabinet[open] .cabinet__box { animation: order-in 0.45s cubic-bezier(.16, 1, .3, 1); }
+.cabinet__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.cabinet__brand { font: 600 13px/1 "Unbounded", system-ui, sans-serif; color: var(--eva-amber); }
+.cabinet__title { margin: 6px 0 0; font: 600 clamp(22px, 3vw, 28px)/1.1 "Unbounded", system-ui, sans-serif; letter-spacing: -0.02em; }
+.cabinet__actions { display: flex; gap: 8px; align-items: center; }
+.cabinet__actions .order__close { position: static; }
+.cabinet__demo { margin: 10px 0 16px; text-align: left; }
+.cabinet__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 10px; }
+.cab-card {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--eva-glass);
+  box-shadow: var(--eva-glass-shadow);
+  animation: cab-in 0.5s cubic-bezier(.16, 1, .3, 1) both;
+}
+.cab-card:nth-child(2) { animation-delay: 0.05s; }
+.cab-card:nth-child(3) { animation-delay: 0.1s; }
+.cab-card:nth-child(4) { animation-delay: 0.15s; }
+.cab-card:nth-child(5) { animation-delay: 0.2s; }
+@keyframes cab-in { from { opacity: 0; translate: 0 10px; } }
+.cab-card--status { grid-row: auto; }
+.cab-card--wide { grid-column: 2 / -1; }
+.cab-card__label { font-size: 12.5px; color: var(--eva-muted); }
+.cab-status { display: flex; align-items: center; gap: 10px; font: 600 20px/1 "Unbounded", system-ui, sans-serif; }
+.cab-status__dot { width: 10px; height: 10px; border-radius: 50%; background: #7fdc8f; box-shadow: 0 0 0 5px rgba(127, 220, 143, 0.15); }
+.cab-plan { margin: 0; font-size: 14px; color: var(--eva-text); }
+.cab-progress { height: 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.06); overflow: hidden; }
+.cab-progress span { display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--p)); background: linear-gradient(90deg, #ffb35c, #ffd29a); border-radius: inherit; animation: grow 1s cubic-bezier(.16, 1, .3, 1) 0.3s both; }
+@keyframes grow { from { transform: scaleX(0); } }
+.cab-muted { margin: 0; font-size: 13px; line-height: 1.5; color: var(--eva-muted); }
+.cab-plate {
+  justify-self: start;
+  margin: 2px 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font: 600 18px/1 "Unbounded", system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  color: #10131c;
+  background: linear-gradient(180deg, #f4f6fb, #d9dee9);
+  box-shadow: inset 0 0 0 2px #10131c, inset 6px 0 0 #2a5bd7;
+}
+.cab-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 13.5px; }
+.cab-list li { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: baseline; padding-bottom: 8px; border-bottom: 1px solid var(--eva-line); }
+.cab-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.cab-list b { font-weight: 600; }
+.cab-list em { font-style: normal; font-size: 12px; }
+.cab-list .ok { color: #9fe3aa; }
+.cab-sos {
+  justify-self: center;
+  display: grid;
+  width: 96px;
+  height: 96px;
+  margin: 6px 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  font: 700 18px/1 "Unbounded", system-ui, sans-serif;
+  color: #fff;
+  background: radial-gradient(circle at 35% 30%, #ff7a6a, #e8261b 55%, #a8140c);
+  box-shadow: 0 0 0 10px rgba(255, 74, 61, 0.12), 0 14px 34px -10px rgba(232, 38, 27, 0.8);
+  cursor: pointer;
+}
+.cab-card--sos { justify-items: center; text-align: center; }
+.cab-switch { display: flex; align-items: center; gap: 10px; margin-top: 4px; font-size: 13.5px; cursor: pointer; }
+.cab-switch input { position: absolute; opacity: 0; pointer-events: none; }
+.cab-switch__ui { position: relative; width: 38px; height: 22px; border-radius: 22px; background: rgba(255, 255, 255, 0.12); transition: background-color 0.3s ease; }
+.cab-switch__ui::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: translate 0.3s cubic-bezier(.34, 1.56, .64, 1); }
+.cab-switch input:checked + .cab-switch__ui { background: var(--eva-amber); }
+.cab-switch input:checked + .cab-switch__ui::after { translate: 16px 0; }
+.cab-switch input:focus-visible + .cab-switch__ui { outline: 2px solid var(--eva-amber); outline-offset: 2px; }
+
+@media (max-width: 760px) {
+  .cabinet__grid { grid-template-columns: 1fr; }
+  .cab-card--status { grid-row: auto; }
+  .cab-card--wide { grid-column: auto; }
+  dialog.cabinet { width: 100%; max-height: 100svh; }
+  .cabinet__box { max-height: 100svh; border-radius: 0; }
+}
+
+/* ---------- Cookie-баннер ---------- */
+.cookie {
+  position: fixed;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 38;
+  display: grid;
+  gap: 12px;
+  width: min(420px, calc(100% - 32px));
+  padding: 16px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #1f2333, #141826);
+  box-shadow: inset 0 0 0 1px rgba(var(--eva-amber-rgb), 0.2), 0 24px 50px -20px rgba(0, 0, 0, 0.9);
+  animation: cookie-in 0.5s cubic-bezier(.16, 1, .3, 1);
+  transition: opacity 0.3s ease, translate 0.35s ease;
+}
+.cookie[hidden] { display: none; }
+.cookie.is-leaving { opacity: 0; translate: 0 12px; }
+@keyframes cookie-in { from { opacity: 0; translate: 0 16px; } }
+.cookie p { margin: 0; font-size: 13.5px; line-height: 1.5; color: rgba(222, 228, 242, 0.8); }
+.cookie a { color: var(--eva-amber); }
+.cookie__btns { display: flex; gap: 8px; }
+.cookie__btns .btn { flex: 1; }
+
+/* Партнерам: условия */
+.terms-btn { margin-top: 22px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sos-fab::before, .sos-fab::after, .sos-track li.is-now::before, .order__done .st-pending,
+  .cab-card, .cab-progress span, .cookie, .nav-wrap.open .nav-extra { animation: none !important; }
+}
+
+/* кнопки с атрибутом hidden не должны показываться, даже если у .btn свой display */
+.order__done .btn[hidden], .dlg .btn[hidden], .order__done [hidden] { display: none !important; }
+
+a.btn { text-decoration: none; }
+.btn--sm, .cookie .btn { white-space: nowrap; }
+.nav-extra .btn { min-width: 0; }
