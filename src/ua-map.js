@@ -20,7 +20,7 @@
   const kyiv = cities['Київ'];
 
   // Маршруты эвакуаторов: дуга между городами, по ней сам бежит огонёк
-  const ROUTES = [['Львів', 'Київ', -0.18], ['Одеса', 'Вінниця', 0.2], ['Дніпро', 'Київ', 0.22], ['Харків', 'Дніпро', -0.25]];
+  const ROUTES = [['Подільськ', 'Одеса', 0.2], ['Ізмаїл', 'Одеса', -0.2]];
   function curve(a, b, bend) {
     const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
     const dx = b[0] - a[0], dy = b[1] - a[1];
@@ -61,7 +61,7 @@
   // Маячок: форма пина из оригинала, внутри — эвакуатор (Lucide truck)
   const truck = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>';
   const PINS = [
-    ['Київ', 0.15], ['Львів', 0.4], ['Одеса', 0.3], ['Дніпро', 0.6], ['Харків', 0.8], ['Вінниця', 0.5]
+    ['Київ', 0.15], ['Одеса', 0.3], ['Подільськ', 0.55], ['Ізмаїл', 0.75]
   ];
   const pinsBox = box.querySelector('.ua-map__pins');
   pinsBox.innerHTML = PINS.map(([name, delay], i) => {

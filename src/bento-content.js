@@ -41,7 +41,7 @@
   // Суть бизнеса (ТЗ, раздел 1) — на месте карточки «Покриття»
   const aboutVisual = `
     <div class="eva-about">
-      <p class="eva-about__text"><b>Підписка на евакуацію.</b> Платите щомісяця, а при поломці чи ДТП евакуатор безкоштовно везе авто у ваш СТО.</p>
+      <p class="eva-about__text"><b>Підписка на евакуацію.</b> Платите щомісяця, а при поломці чи ДТП евакуатор безкоштовно везе авто на СТО, яке ви обрали.</p>
     </div>`;
 
   // Как это работает: от поломки до СТО
@@ -49,7 +49,7 @@
     { label: 'Заявка диспетчеру', time: '1 хв' },
     { label: 'Евакуатор призначено', time: '' },
     { label: 'Подача на місце', time: '30–45 хв' },
-    { label: 'Доставка у ваш СТО', time: '' }
+    { label: 'Доставка на обране СТО', time: '' }
   ];
   const flowVisual = `
     <div class="magic-bento__flow" style="--n:${steps.length}">
@@ -110,7 +110,7 @@
   window.EVA_BENTO_ITEMS = [
     { label: 'Допомога', icon: icon(I.siren, 15), title: 'Кнопка SOS', description: 'Сайт і застосунок.', visual: sosVisual },
     { label: 'Що таке Єва', icon: icon(I.info, 15), visual: aboutVisual },
-    { label: 'Як це працює', icon: icon(I.truck, 15), title: 'Від поломки до СТО', description: 'Евакуатор безкоштовно відвезе авто в автосервіс, який ви обрали.', visual: flowVisual, colSpan: 2, rowSpan: 2 },
+    { label: 'Як це працює', icon: icon(I.truck, 15), title: 'Від поломки до СТО', description: 'Евакуатор безкоштовно відвезе авто на СТО, яке ви обрали.', visual: flowVisual, colSpan: 2, rowSpan: 2 },
     { label: 'Що входить', icon: icon(I.list, 15), title: 'Допомога на дорозі', description: 'Підписка привʼязана до авто, кількість водіїв не обмежена.', visual: servicesVisual, colSpan: 2, rowSpan: 2 },
     { label: 'Одна система', icon: icon(I.network, 15), title: 'Усі бачать заявку наживо', visual: netVisual, colSpan: 2 }
   ];

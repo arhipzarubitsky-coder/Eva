@@ -1,0 +1,11 @@
+{
+  "name": "eva-site",
+  "private": true,
+  "description": "Сайт «Єва» — підписка на евакуацію авто",
+  "scripts": {
+    "build": "node build/build.mjs . dist"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  }
+}

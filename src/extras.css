@@ -309,3 +309,66 @@ dialog.cabinet[open] .cabinet__box { animation: order-in 0.45s cubic-bezier(.16,
 a.btn { text-decoration: none; }
 .btn--sm, .cookie .btn { white-space: nowrap; }
 .nav-extra .btn { min-width: 0; }
+
+/* ---------- Макет застосунку в першому екрані (4.9) ---------- */
+.intro-aside { position: sticky; top: 96px; display: grid; justify-items: center; padding-top: 8px; }
+.app-mock { margin: 0; opacity: 0; translate: 0 24px; transition: opacity .7s ease .35s, translate .9s cubic-bezier(.16, 1, .3, 1) .35s; }
+body.entered .app-mock { opacity: 1; translate: 0 0; }
+.app-mock__phone {
+  position: relative; width: 300px; height: 600px; padding: 14px; border-radius: 44px;
+  background: linear-gradient(180deg, #1a1e2b, #0e1019);
+  box-shadow: inset 0 0 0 1px rgba(210, 220, 255, .14), inset 0 0 0 8px #07080d, 0 40px 90px -30px rgba(0, 0, 0, .95), 0 0 80px -30px rgba(255, 179, 92, .25);
+  display: grid; grid-template-rows: auto 1fr auto; gap: 10px; overflow: hidden;
+}
+.app-mock__top { display: flex; justify-content: space-between; align-items: center; padding: 14px 12px 0; }
+.app-mock__brand { font: 600 18px/1 "Unbounded", system-ui, sans-serif; color: #eef1f8; }
+.app-mock__pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; background: rgba(110, 231, 160, .1); color: #8ee6b0; font-size: 11px; }
+.app-mock__pill i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.app-mock__map { position: relative; border-radius: 22px; overflow: hidden; background: radial-gradient(120% 90% at 30% 20%, #1b2030, #0f121b); box-shadow: inset 0 0 0 1px rgba(210, 220, 255, .08); }
+.app-mock__map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.app-mock__streets path { fill: none; stroke: rgba(200, 212, 255, .09); stroke-width: 7; stroke-linecap: round; }
+.app-mock__streets .app-mock__river { stroke: rgba(90, 130, 255, .14); stroke-width: 14; }
+.app-mock__route { fill: none; stroke: #ffb35c; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 2 9; filter: drop-shadow(0 0 6px rgba(255, 179, 92, .7)); }
+.app-mock__ping { fill: none; stroke: rgba(238, 241, 248, .55); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: mock-ping 2.2s ease-out infinite; }
+.app-mock__sheet { position: relative; display: grid; gap: 10px; padding: 14px 14px 16px; border-radius: 22px; background: rgba(255, 255, 255, .04); box-shadow: inset 0 0 0 1px rgba(210, 220, 255, .08); }
+.app-mock__eta b { display: block; font: 600 14px/1.25 "Unbounded", system-ui, sans-serif; color: #eef1f8; }
+.app-mock__eta span { font-size: 12px; color: rgba(222, 228, 242, .62); }
+.app-mock__bar { height: 4px; border-radius: 4px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+.app-mock__bar i { display: block; height: 100%; width: 64%; border-radius: inherit; background: #ffb35c; animation: mock-bar 9s cubic-bezier(.45, 0, .55, 1) infinite; }
+.app-mock__driver { display: flex; align-items: center; gap: 10px; font-size: 11.5px; color: rgba(222, 228, 242, .62); padding-right: 62px; }
+.app-mock__plate { padding: 4px 7px; border-radius: 6px; background: #eef1f8; color: #10131c; font: 700 11px/1 "Unbounded", system-ui, sans-serif; white-space: nowrap; }
+.app-mock__sos { position: absolute; right: 14px; bottom: 14px; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font: 700 13px/1 "Unbounded", system-ui, sans-serif; color: #fff; background: radial-gradient(circle at 40% 35%, #ff6a5a, #d4231b 70%); box-shadow: 0 0 0 6px rgba(255, 80, 64, .15), 0 10px 24px rgba(255, 60, 40, .35); }
+@keyframes mock-bar { 0% { width: 8%; } 85%, 100% { width: 100%; } }
+@keyframes mock-ping { from { opacity: 1; scale: 1; } to { opacity: 0; scale: 2.6; } }
+.app-mock.is-paused * { animation-play-state: paused; }
+@media (max-width: 1100px) { .app-mock__phone { width: 270px; height: 560px; } }
+@media (max-width: 860px) { .intro-aside { display: none; } }
+
+/* Плавающая SOS теперь ссылка tel: — без подчёркивания */
+a.sos-fab { text-decoration: none; color: #fff; }
+
+/* Разовий виклик і пропозиція підписки у вікні SOS */
+.sos-once { margin: -2px 0 0; padding: 10px 12px; border-radius: 12px; font-size: 13px; line-height: 1.45; color: rgba(255, 220, 180, .9); background: rgba(255, 179, 92, .08); box-shadow: inset 0 0 0 1px rgba(255, 179, 92, .2); }
+.sos-offer { display: grid; gap: 6px; justify-items: start; margin: 4px 0 2px; padding: 14px; border-radius: 14px; background: rgba(255, 179, 92, .07); box-shadow: inset 0 0 0 1px rgba(255, 179, 92, .22); }
+.sos-offer[hidden], .sos-once[hidden] { display: none; }
+.sos-offer b { font: 600 14px/1.3 "Unbounded", system-ui, sans-serif; color: #ffd29a; }
+.sos-offer span { font-size: 13px; line-height: 1.45; color: rgba(222, 228, 242, .75); }
+.sos-offer .btn { margin-top: 6px; }
+.sos-who { margin-bottom: 2px; }
+
+/* «Сповістити про запуск»: місто + телефон + кнопка */
+.notify-city { margin-top: 14px; }
+.notify-city .check__row { flex-wrap: wrap; }
+.notify-city .check__row .field__input { flex: 1 1 0; width: auto; min-width: 0; }
+@media (max-width: 560px) { .notify-city .check__row .field__input { flex: none; } }
+
+/* Повтор: reduced motion — нічого не рухається (2.4) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+}
+
+/* Розділи нижче першого екрана браузер не малює, поки до них не догорнули (2.5) */
+#services, #coverage, #faq, #partners, #contact, .footer { content-visibility: auto; contain-intrinsic-size: auto 700px; }
+
+/* На вузькому телефоні кнопка мови стоїть під меню — заголовок не заходить під неї */
+@media (max-width: 420px) { .intro-title { padding-right: 46px; } }

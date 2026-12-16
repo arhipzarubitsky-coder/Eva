@@ -14,8 +14,8 @@
   overflow: visible;
 }
 .ua-map__dots--on   { fill: rgba(255, 179, 92, 0.5); }
-.ua-map__dots--front { fill: rgba(255, 106, 84, 0.42); }   /* прифронтові й прикордонні громади */
-.ua-map__dots--off   { fill: rgba(200, 212, 255, 0.09); }  /* тимчасово окуповані території */
+.ua-map__dots--front { fill: rgba(200, 212, 255, 0.2); }   /* незабаром: ще не працюємо */
+.ua-map__dots--off   { fill: rgba(200, 212, 255, 0.06); }  /* тимчасово окуповані території */
 
 /* Верхние слои — отдельные композитные слои, чтобы анимация не перерисовывала точки */
 .ua-map__layer { pointer-events: none; will-change: transform; }

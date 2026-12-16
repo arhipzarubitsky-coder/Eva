@@ -43,13 +43,19 @@
   const sos = $('.sos-dlg');
   const fab = $('.sos-fab');
   document.addEventListener('click', e => {
-    if (!e.target.closest('[data-sos]')) return;
+    if (!e.target.closest('[data-sos]') || !sos) return;
+    e.preventDefault();   // плавающая SOS — ссылка tel: (звонит без JS); со скриптом открываем окно
     const f = $('form', sos);
     f.reset();
     $$('.form__status, [data-geo-out]', sos).forEach(x => { x.textContent = ''; });
+    $$('.sos-who [role="radio"]', sos).forEach((b, i) => b.setAttribute('aria-checked', String(i === 0)));
+    $('.sos-once', sos).hidden = true;
     step(sos, 'data-sos-step', 1);
     open(sos);
   });
+  // Не-підписник: разовий виклик за повною ціною
+  const once = () => $('.sos-who [aria-checked="true"]', sos)?.dataset.value === 'once';
+  $('.sos-who', sos)?.addEventListener('click', () => setTimeout(() => { $('.sos-once', sos).hidden = !once(); }));
   $('[data-geo]', sos)?.addEventListener('click', () => {
     const out = $('[data-geo-out]', sos);
     if (!navigator.geolocation) { out.textContent = 'Геолокація недоступна. Вкажіть адресу або орієнтир.'; return; }
@@ -66,6 +72,7 @@
     if (!PHONE_RE.test(norm(f.phone.value))) { status(st, 'Телефон у форматі +380 XX XXX XX XX.'); f.phone.focus(); return; }
     if (f.plate.value.trim().length < 4) { status(st, 'Перевірте держномер, наприклад AA 1234 BB.'); f.plate.focus(); return; }
     status(st, '');
+    $('.sos-offer', sos).hidden = !once();   // разовий виклик → після нього пропонуємо підписку
     step(sos, 'data-sos-step', 2);
   });
 
@@ -74,6 +81,15 @@
     const sync = () => fab.classList.toggle('is-hidden', !document.body.classList.contains('entered') || !!$('dialog[open]'));
     new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['class'] });
     sync();
+  }
+
+  // Макет застосунку в першому екрані: поза екраном і при reduced motion анімація стоїть
+  const mock = $('.app-mock');
+  if (mock) {
+    const svg = $('.app-mock__route-svg', mock);
+    const run = on => { mock.classList.toggle('is-paused', !on); try { on ? svg.unpauseAnimations() : svg.pauseAnimations(); } catch (e) {} };
+    if (reduce) run(false);
+    else if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => run(e.isIntersecting && !document.hidden)).observe(mock);
   }
 
   // ---------- Вход и кабинет ----------

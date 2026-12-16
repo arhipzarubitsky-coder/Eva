@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+Sitemap: https://arhipzarubitsky-coder.github.io/Eva/sitemap.xml

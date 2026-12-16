@@ -47,26 +47,7 @@
     new IntersectionObserver(([e]) => steps.classList.toggle('cine-paused', !e.isIntersecting)).observe(steps);
   }
 
-  // ---------- Сравнение тарифов (ТЗ, раздел 5) ----------
-  const YES = '<span class="yes">Так</span>';
-  const NO = '<span class="no" aria-label="Ні">—</span>';
-  const SERVICES = [
-    ['Евакуація при поломці чи ДТП (до 4 т)', '1 на рік, до 30 км', '3 на рік, до 50 км', 'Без ліміту, до 100 км'],
-    ['Вибір автосервісу', 'Зі списку партнерів', 'Будь-який у радіусі', 'Будь-який у радіусі'],
-    ['Запуск двигуна', YES, YES, YES],
-    ['Заміна або підкачка колеса', NO, YES, YES],
-    ['Підвіз палива', NO, YES, YES],
-    ['Розблокування авто', NO, NO, YES],
-    ['Запис на СТО, шиномонтаж, мийку', YES, YES, YES],
-    ['Пріоритетна подача', NO, YES, YES],
-    ['Підмінне авто до 3 днів', NO, NO, YES],
-    ['Юридична консультація по телефону', NO, NO, YES]
-  ];
-  const tbody = $('.compare__table tbody');
-  if (tbody) tbody.innerHTML = SERVICES.map(([n, ...c], i) => `<tr style="--n:${i}"><th scope="row">${n}</th>${c.map(x => `<td>${x}</td>`).join('')}</tr>`).join('');
-  const sub = $('.compare-toggle__sub');
-  if (sub) sub.textContent = `${SERVICES.length} послуг: що входить у Базовий, Розширений і Преміум`;
-
+  // ---------- Сравнение тарифов (ТЗ, раздел 5): таблица уже в HTML ----------
   const cmpBtn = $('.compare-toggle');
   const cmp = $('#compare');
   cmpBtn?.addEventListener('click', () => {
@@ -75,39 +56,11 @@
     cmp.hidden = !open;
   });
 
-  // ---------- Покриття: області ----------
-  // Окремі громади недоступні: зони бойових дій і тимчасово окуповані території
-  const REGIONS = [
-    ['Київ', 1], ['Київська', 1], ['Вінницька', 1], ['Волинська', 1], ['Дніпропетровська', 0],
-    ['Донецька', 0], ['Житомирська', 1], ['Закарпатська', 1], ['Запорізька', 0], ['Івано-Франківська', 1],
-    ['Кіровоградська', 1], ['Луганська', 0], ['Львівська', 1], ['Миколаївська', 0], ['Одеська', 1],
-    ['Полтавська', 1], ['Рівненська', 1], ['Сумська', 0], ['Тернопільська', 1], ['Харківська', 0],
-    ['Херсонська', 0], ['Хмельницька', 1], ['Черкаська', 1], ['Чернівецька', 1], ['Чернігівська', 0]
-  ];
-  const regionsBox = $('.regions');
-  if (regionsBox) {
-    regionsBox.innerHTML = REGIONS.map(([n, on]) =>
-      `<span class="region"><i class="dot ${on ? 'dot--on' : 'dot--off'}"></i>${n}</span>`).join('');
-    // маячки сами «отзываются» по очереди — как диспетчер, который видит машини по всій країні
-    const chips = $$('.region', regionsBox);
-    let k = 0, timer = 0, visible = false;
-    const tick = () => {
-      chips.forEach(c => c.classList.remove('is-ping'));
-      for (let j = 0; j < 3; j++) chips[(k + j * 9) % chips.length].classList.add('is-ping');
-      k = (k + 1) % chips.length;
-    };
-    const run = on => {
-      clearInterval(timer);
-      if (on && !reduce && !document.body.classList.contains('perf-low')) timer = setInterval(tick, 1400);
-    };
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(visible); }).observe(regionsBox);
-    }
-    document.addEventListener('visibilitychange', () => run(visible && !document.hidden));
-  }
-
-  // Проверка адреса: точную зону подтверждает диспетчер (карта зон появится с бэкендом)
-  const check = $('.check');
+  // ---------- Покриття: Київ і Одеса зараз, інші міста незабаром ----------
+  // Точну зону підтверджує диспетчер (карта зон з'явиться разом із сервером)
+  const ACTIVE = ['київ', 'києв', 'kyiv', 'kiev', 'одес', 'odes', 'бровар', 'біла церк', 'бориспіл', 'ірпін', 'буча', 'вишгород',
+    'фастів', 'обухів', 'васильків', 'ізмаїл', 'чорноморськ', 'південн', 'подільськ', 'білгород-дністр', 'балта', 'рені', 'затока'];
+  const check = $('.check:not(.notify-city)');
   check?.addEventListener('submit', e => {
     e.preventDefault();
     const input = check.address;
@@ -123,40 +76,34 @@
     }
     input.removeAttribute('aria-invalid');
     const low = v.toLowerCase();
-    // берём область, которая упомянута первой (иначе «Харків, Сумська вул.» сработает как Сумська)
-    const hit = REGIONS.filter(([, on]) => !on)
-      .map(r => [r, low.indexOf(r[0].toLowerCase().slice(0, 5))])
-      .filter(([, i]) => i >= 0).sort((a, b) => a[1] - b[1])[0]?.[0];
-    if (hit) {
-      out.textContent = `${hit[0]} область: працюємо, але окремі громади біля зони бойових дій недоступні. Диспетчер підтвердить вашу адресу під час заявки.`;
-      out.classList.add('is-warn');
-    } else {
+    if (ACTIVE.some(k => low.includes(k))) {
       out.textContent = 'Схоже, адреса в зоні обслуговування. Евакуація недоступна лише під час комендантської години.';
       out.classList.add('is-ok');
+    } else {
+      out.textContent = 'Зараз працюємо в Києві, Одесі та їхніх областях. Якщо ваша адреса там, диспетчер підтвердить її під час заявки. Якщо ні — залиште телефон нижче, повідомимо про запуск.';
+      out.classList.add('is-warn');
+      const nc = $('.notify-city');
+      if (nc && !nc.city.value) nc.city.value = v.split(',')[0].trim();
     }
   });
+  // «Сповістити, коли запуститесь у моєму місті» — збираємо попит по містах (поки без сервера)
+  const notify = $('.notify-city');
+  notify?.addEventListener('submit', e => {
+    e.preventDefault();
+    const out = $('.check__result', notify);
+    out.className = 'check__result';
+    const bad = (el, t) => { el.setAttribute('aria-invalid', 'true'); out.textContent = t; out.classList.add('is-warn'); el.focus(); };
+    [notify.city, notify.phone].forEach(el => el.removeAttribute('aria-invalid'));
+    if (notify.city.value.trim().length < 2) return bad(notify.city, 'Вкажіть місто.');
+    if (!/^\+?3?8?0\d{9}$/.test(notify.phone.value.replace(/[\s()-]/g, ''))) return bad(notify.phone, 'Телефон у форматі +380 XX XXX XX XX.');
+    out.textContent = 'Готово. Повідомимо, щойно запустимося у вашому місті.';
+    out.classList.add('is-ok');
+    notify.reset();
+  });
 
-  // ---------- Часті питання (правила продукту, ТЗ раздел 4) ----------
-  const FAQ = [
-    ['Коли підписка почне діяти?', 'Через 3 доби після першої оплати. Ця витримка захищає сервіс від оформлення вже після поломки. Статус і дату активації видно в кабінеті.'],
-    ['На який мінімальний термін оформлюється підписка?', 'Мінімум на 3 місяці. Далі вона продовжується щомісяця, поки ви її не скасуєте.'],
-    ['Підписка привʼязана до мене чи до авто?', 'До автомобіля за держномером. Кермувати можуть будь-які водії, кількість не обмежена.'],
-    ['Чи можна змінити авто в підписці?', 'Так, один раз на 12 місяців. Після заміни знову діє витримка 3 доби.'],
-    ['Які авто ви евакуюєте?', 'Легкові авто, кросовери й мікроавтобуси масою до 4 тонн.'],
-    ['Як швидко приїде евакуатор?', 'У місті зазвичай за 30–45 хвилин. Ви стежите за евакуатором на карті наживо, а диспетчер на звʼязку.'],
-    ['Що буде, якщо я перевищу ліміт евакуацій чи відстань?', 'Додаткові послуги оплачуються окремо за тарифом підрядника. Перед підтвердженням ви бачите мінімальну суму й самі погоджуєте остаточну.'],
-    ['Де евакуація недоступна?', 'У зонах бойових дій, на тимчасово окупованих територіях і під час комендантської години. Якщо адреса в такій зоні, застосунок одразу покаже причину.'],
-    ['Як можна оплатити?', 'Карткою Visa чи Mastercard, через Apple Pay або Google Pay, частинами через Monobank, рахунком для юросіб або через менеджера.']
-  ];
+  // ---------- Часті питання: тексти в HTML (видно пошуку й без JS) ----------
   const faqBox = $('.faq');
   if (faqBox) {
-    faqBox.innerHTML = FAQ.map(([q, a], i) => `
-      <div class="faq__item reveal" style="--d:${Math.min(i, 5)}">
-        <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a${i}" id="faq-q${i}">
-          <span>${q}</span><span class="faq__plus" aria-hidden="true"></span>
-        </button>
-        <div class="faq__a" id="faq-a${i}" role="region" aria-labelledby="faq-q${i}"><div><p>${a}</p></div></div>
-      </div>`).join('');
     faqBox.addEventListener('click', e => {
       const q = e.target.closest('.faq__q');
       if (!q) return;

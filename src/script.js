@@ -1,69 +1,31 @@
-// Лоадер: кинематографичный счётчик 0–100%, затем финальная вспышка и уход
+// Интро (правки заказчика 16.12): контент должен появиться быстрее 1,5 с.
+// Первый визит — короткий лоадер ≈0,8 с с кнопкой «Пропустити»; повторный визит и reduced motion — сразу страница.
+// Лучи и надпись «Єва» из старого интро убраны: они держали клиента 7–8 секунд до предложения.
 const loader = document.querySelector('.loader');
 const count = document.querySelector('.count');
-
-const DELAY = 700;     // мс: ждём, пока лоадер «проявится»
-const DURATION = 3200; // мс до 100%
-
-// Неровный, «живой» темп: быстрый старт, замедление, рывок к финалу
-const ease = t => {
-  const s = 1 - Math.pow(1 - t, 3);                 // ease-out
-  const wobble = Math.sin(t * Math.PI * 3) * 0.025 * (1 - t);
-  return Math.min(Math.max(s + wobble, 0), 1);
-};
-
-let start = null;
-let shown = 0;
+const DURATION = 650; // мс до 100%
+const ease = t => 1 - Math.pow(1 - t, 3);
+let start = null, finished = false;
 
 function tick(now) {
+  if (finished) return;
   if (start === null) start = now;
   const t = Math.min((now - start) / DURATION, 1);
-  const value = Math.max(shown, Math.round(ease(t) * 100)); // только вперёд
-  shown = value;
-
+  const value = Math.round(ease(t) * 100);
   count.textContent = value;
   loader.style.setProperty('--p', value / 100);
-
-  if (t < 1) {
-    requestAnimationFrame(tick);
-  } else {
-    finish();
-  }
+  t < 1 ? requestAnimationFrame(tick) : finish();
 }
 
-// Фон LightRays (параметры как в присланном компоненте)
-const rays = LightRays(document.querySelector('.light-rays'), {
-  raysOrigin: 'top-center',
-  raysColor: '#ffffff',
-  raysSpeed: 1,
-  lightSpread: 0.5,
-  rayLength: 3,
-  glow: 0.6,
-  haze: 0.25,
-  followMouse: true,
-  mouseInfluence: 0.1
-});
-
-// Надпись TechText (параметры как в присланном компоненте)
-function startTitle() {
-  TechText(document.querySelector('.hero-title'), {
-    text: 'Єва',
-    fontWeight: 600,
-    fontSize: 150,
-    reveal: 'letter',
-    dashLength: 4,
-    dashGap: 2,
-    specks: 15,
-    intro: 'type',        // ввод надписи по буквам после загрузки
-    introDuration: 2,
-    clickKick: false,     // без интерактива: надпись только проигрывается
-    draggable: false,
-    sweep: false,
-    guides: false
+function finish() {
+  if (finished) return;
+  finished = true;
+  loader.classList.add('done', 'hidden');            // вспышка и уход, под ней уже страница
+  enterSite();
+  loader.addEventListener('animationend', e => {
+    if (e.animationName === 'loader-out') loader.remove();
   });
-
-  // После ввода надписи держим кадр и уходим на страницу
-  setTimeout(enterSite, 2150 + 1400);
+  setTimeout(() => loader.isConnected && loader.remove(), 900);
 }
 
 // Постоянный фон Galaxy (параметры как в присланном компоненте, без реакции на мышь)
@@ -115,7 +77,12 @@ function watchPerformance() {
   requestAnimationFrame(tick);
 }
 
+// На телефонах и при reduced motion вместо WebGL — статичная картинка звёзд (bg-stars.webp):
+// прокрутка плавнее, телефон не греется
+const STATIC_BG = window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 820px), (pointer: coarse)').matches;
+
 function startGalaxy() {
+  if (STATIC_BG) { document.body.classList.add('static-bg'); applyQuality(); return; }
   const q = QUALITY[quality];
   galaxy = Galaxy(document.querySelector('.galaxy-bg'), {
     density: 1,
@@ -254,7 +221,7 @@ function startBento() {
     clickEffect: false,
     glowColor: '#c8d4ff',
     themeVars: {
-      '--mb-surface': 'linear-gradient(180deg, rgba(24, 28, 44, 0.78) 0%, rgba(13, 15, 25, 0.78) 100%)',
+      '--mb-surface': 'linear-gradient(180deg, rgba(24, 28, 44, 0.9) 0%, rgba(13, 15, 25, 0.9) 100%)',
       '--mb-edge': 'rgba(200, 212, 255, 0.10)',
       '--mb-highlight': 'rgba(255, 255, 255, 0.06)',
       '--mb-tile': 'linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.018) 100%)',
@@ -276,38 +243,21 @@ function startBento() {
 }
 
 function enterSite() {
-  startGalaxy();
+  // WebGL-фон запускаем после первого кадра: сначала клиент видит текст и SOS, потом звёзды
+  const later = () => setTimeout(() => requestAnimationFrame(startGalaxy), 150);
+  document.readyState === 'complete' ? later() : window.addEventListener('load', later, { once: true });
   startNav();
   startBell();
-  setTimeout(startBento, 700);                                // звёзды «влетают», пока интро растворяется
   document.body.classList.add('entered');
-  const hero = document.querySelector('.hero');
-  setTimeout(() => (hero.style.display = 'none'), 1400);
+  setTimeout(startBento, instant ? 0 : 250);
 }
 
-// Открываем фон и запускаем надпись
-function reveal() {
-  document.body.classList.add('loaded');
-  rays.reveal();
-  setTimeout(startTitle, 900); // ждём, пока лучи начнут раскрываться
-}
-
-function finish() {
-  loader.classList.add('done');                       // точки схлопываются
-  setTimeout(() => {
-    loader.classList.add('hidden');                     // вспышка и уход
-    setTimeout(reveal, 350);                            // фон открывается под ней
-  }, 700);
-  loader.addEventListener('animationend', e => {
-    if (e.animationName === 'loader-out') loader.style.display = 'none';
-  });
-}
-
-const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (reduced) {
-  count.textContent = 100;
-  loader.style.setProperty('--p', 1);
-  setTimeout(() => { loader.style.display = 'none'; reveal(); }, 400);
+let instant = document.documentElement.classList.contains('no-intro');
+if (instant) {
+  loader.remove();
+  enterSite();
 } else {
-  setTimeout(() => requestAnimationFrame(tick), DELAY);
+  try { localStorage.setItem('eva-intro', '1'); } catch (e) {}
+  loader.querySelector('.loader__skip')?.addEventListener('click', finish);
+  requestAnimationFrame(tick);
 }

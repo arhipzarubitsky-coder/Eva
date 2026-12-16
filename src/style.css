@@ -6,7 +6,7 @@
 
 body {
   min-height: 100vh;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   background: #000;
   color: #fff;
 }
@@ -29,8 +29,31 @@ body {
   background:
     radial-gradient(60% 50% at 50% 45%, rgba(90, 120, 255, 0.10), transparent 70%),
     radial-gradient(120% 90% at 50% 50%, #12131c 0%, #07070b 60%, #000 100%);
-  animation: loader-in 1.4s ease-out both;
+  animation: loader-in 0.3s ease-out both;
 }
+
+/* Повторный визит / reduced motion — без лоадера */
+.no-intro .loader { display: none; }
+
+/* «Пропустити» — для тех, кто не хочет ждать даже секунду */
+.loader__skip {
+  position: absolute;
+  bottom: max(28px, env(safe-area-inset-bottom));
+  left: 50%;
+  translate: -50% 0;
+  z-index: 2;
+  padding: 10px 18px;
+  border: 1px solid rgba(242, 242, 245, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(242, 242, 245, 0.75);
+  font: 500 13px/1 "Onest", system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.loader__skip:hover { color: #fff; border-color: rgba(242, 242, 245, 0.4); }
+.loader__skip:focus-visible { outline: 2px solid #ffb35c; outline-offset: 3px; }
+.loader.hidden .loader__skip { opacity: 0; }
 
 /* Плёночное зерно */
 .loader::before {
@@ -123,7 +146,7 @@ body {
   letter-spacing: 0.5em;
   text-transform: uppercase;
   color: rgba(242, 242, 245, 0.75);
-  animation: label-in 1.8s 0.6s cubic-bezier(.2, .8, .2, 1) both;
+  animation: label-in 0.5s cubic-bezier(.2, .8, .2, 1) both;
 }
 
 .label::after {
@@ -160,7 +183,7 @@ body {
 .loader.done .label { opacity: 0; letter-spacing: 1em; transition: opacity 0.6s, letter-spacing 0.8s; }
 
 .loader.hidden {
-  animation: loader-out 1s cubic-bezier(.7, 0, .2, 1) forwards;
+  animation: loader-out 0.55s cubic-bezier(.7, 0, .2, 1) forwards;
 }
 
 /* ---------- Ключевые кадры ---------- */
@@ -169,7 +192,7 @@ body {
 }
 
 @keyframes orbit-in {
-  from { opacity: 0; scale: 0.4; filter: blur(12px); }
+  from { opacity: 0; scale: 0.4; }
 }
 
 @keyframes orbit-spin {
@@ -177,7 +200,7 @@ body {
 }
 
 @keyframes label-in {
-  from { opacity: 0; letter-spacing: 1.2em; filter: blur(6px); }
+  from { opacity: 0; letter-spacing: 1.2em; }
 }
 
 @keyframes breathe {
@@ -202,7 +225,7 @@ body {
 @keyframes loader-out {
   0%   { opacity: 1; filter: brightness(1); }
   25%  { opacity: 1; filter: brightness(2.2); }
-  100% { opacity: 0; filter: brightness(1) blur(10px); scale: 1.08; visibility: hidden; }
+  100% { opacity: 0; filter: brightness(1); scale: 1.08; visibility: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -219,6 +242,10 @@ body {
   inset: 0;
   z-index: 0;
   pointer-events: none; /* просто анимированный фон, на мышь не реагирует */
+}
+
+body.static-bg .galaxy-bg {
+  background: #000 url(bg-stars.webp) center / cover no-repeat;
 }
 
 .galaxy-container {
@@ -248,7 +275,7 @@ body {
   overflow-clip-margin: 20px;  /* до края экрана */
   opacity: 0;
   translate: 0 -12px;
-  transition: opacity 0.9s ease 0.8s, translate 0.9s cubic-bezier(.2, .8, .2, 1) 0.8s;
+  transition: opacity 0.5s ease 0.05s, translate 0.5s cubic-bezier(.2, .8, .2, 1) 0.05s;
 }
 
 body.entered .site-header {
@@ -302,7 +329,7 @@ body.entered .site-header {
 
 .brand {
   opacity: 0;
-  transition: opacity 0.9s ease 0.8s;
+  transition: opacity 0.5s ease 0.05s;
 }
 
 body.entered .brand {
@@ -337,14 +364,12 @@ body.entered .brand {
   padding: 0;
   border: none;
   border-radius: 50%;
-  background: rgba(150, 165, 210, 0.10);
+  background: rgba(30, 34, 48, 0.92);   /* без backdrop-filter: плотнее, чтобы не просвечивали звёзды */
   box-shadow:
     inset 0 0 0 1px rgba(210, 220, 255, 0.18),
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     0 10px 30px -12px rgba(0, 0, 0, 0.9),
     0 0 24px -8px rgba(150, 170, 255, 0.18);
-  -webkit-backdrop-filter: blur(16px) saturate(1.4);
-          backdrop-filter: blur(16px) saturate(1.4);
   color: rgba(236, 240, 250, 0.88);
   cursor: pointer;
   transition: background 0.3s ease, box-shadow 0.3s ease, scale 0.4s cubic-bezier(.2, .8, .2, 1);
@@ -396,7 +421,6 @@ body.entered .brand {
 .nav-panel .gooey-nav__item {
   opacity: 0;
   translate: 8px 0;
-  filter: blur(4px);
   transition: opacity 0.15s ease, translate 0.25s cubic-bezier(.2, .8, .2, 1), filter 0.15s ease;
 }
 
@@ -414,7 +438,6 @@ body.entered .brand {
 .nav-wrap.open .nav-panel .gooey-nav__item {
   opacity: 1;
   translate: 0 0;
-  filter: blur(0);
 }
 
 /* Пункты проявляются справа налево — от кнопки */
@@ -681,7 +704,6 @@ body.entered .brand {
 .intro-title .w > span {
   display: inline-block;
   transform: translate3d(0, 105%, 0) rotate(4deg);
-  filter: blur(8px);
   opacity: 0;
   transition:
     transform 1100ms cubic-bezier(0.16, 1, 0.3, 1),
@@ -724,7 +746,6 @@ body.entered .brand {
 
 .intro-lead {
   opacity: 0;
-  filter: blur(6px);
   translate: 0 10px;
   transition: opacity 0.9s ease, filter 0.9s ease, translate 1s cubic-bezier(.16, 1, .3, 1);
   transition-delay: 0.55s;
@@ -748,88 +769,10 @@ body.entered .brand {
 
 
 
-/* =========================================================
-   Hero: фон LightRays + надпись
-   ========================================================= */
-.hero {
-  position: fixed;
-  inset: 0;
-  z-index: 900;
-  overflow: hidden;
-  background: #000;
-  transition: opacity 1.2s ease, filter 1.2s ease, scale 1.4s cubic-bezier(.7, 0, .2, 1);
-}
-
-/* Интро закончилось: уходим на страницу */
-body.entered .hero {
-  opacity: 0;
-  filter: blur(12px);
-  scale: 1.06;
-  pointer-events: none;
-}
-
-.light-rays {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  opacity: 0;
-  scale: 1.08;
-  filter: blur(14px);
-  transition: opacity 2.2s ease, scale 3s cubic-bezier(.2, .8, .2, 1), filter 2.4s ease;
-}
-
-/* Контейнер TechText: как в присланном примере, 100% × 480px */
-.hero-title {
-  pointer-events: none; /* только проигрывается, без наведения и выбора букв */
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: 100%;
-  height: 480px;
-  margin: 0;
-  translate: 0 -46%;
-  font-family: "Unbounded", system-ui, sans-serif;
-  font-weight: 600;
-  color: #fff;
-  /* Под фон: мягкое свечение, как от лучей сверху */
-  filter: drop-shadow(0 0 22px rgba(200, 215, 255, 0.28)) drop-shadow(0 -6px 40px rgba(255, 255, 255, 0.12));
-  opacity: 0;
-  transition: opacity 0.6s ease;
-}
-
-.tech-text {
-  touch-action: pan-y;
-  user-select: none;
-}
-
-.tech-text-canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-/* Открытие после лоадера */
-body.loaded .light-rays {
-  opacity: 1;
-  scale: 1;
-  filter: blur(0);
-}
-
-body.loaded .hero-title {
-  opacity: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .light-rays { transition: none; }
-  .hero-title { transition: none; }
 }
 
 /* Карточки — стекло поверх звёзд */
 .bento .magic-bento__card {
-  -webkit-backdrop-filter: blur(10px);
-          backdrop-filter: blur(10px);
 }
 
 /* ---------- Карточки «Єва»: иконки ---------- */
