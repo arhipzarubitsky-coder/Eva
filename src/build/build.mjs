@@ -12,13 +12,13 @@ const read = f => fs.readFileSync(path.join(SRC, f), 'utf8');
 const hash = s => createHash('sha256').update(s).digest('hex').slice(0, 8);
 
 // Перший екран: шапка, меню, фон, карточки, SOS, вхід, мова
-const CORE_JS = ['galaxy.js', 'gooey-nav.js', 'magic-bento.js', 'bento-content.js', 'bento-cinema.js', 'bell-toggle.js', 'extras.js', 'script.js', 'i18n.js'];
+const CORE_JS = ['galaxy.js', 'gooey-nav.js', 'magic-bento.js', 'bento-content.js', 'bento-cinema.js', 'bell-toggle.js', 'extras.js', 'analytics.js', 'script.js', 'i18n.js'];
 // Решта сторінки: тарифи, карта, розділи, форми — вантажиться після першого кадру
 const LAZY_JS = ['reflective-card.js', 'pricing.js', 'ua-map-data.js', 'ua-map.js', 'sections.js'];
-const PAGE_JS = ['extras.js', 'page.js', 'i18n.js'];
+const PAGE_JS = ['extras.js', 'analytics.js', 'page.js', 'i18n.js'];
 const APP_CSS = ['fonts.css', 'magic-bento.css', 'style.css', 'bento-cinema.css', 'reflective-card.css', 'pricing.css', 'bell-toggle.css', 'sections.css', 'ua-map.css', 'extras.css'];
 const PAGE_CSS = ['fonts.css', 'sections.css', 'extras.css', 'page.css'];
-const PAGES = ['offer.html', 'privacy.html', '404.html', 'soon.html'];
+const PAGES = ['offer.html', 'privacy.html', '404.html', 'soon.html', 'fleets.html'];
 const COPY = ['fonts', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'og.jpg', 'bg-stars.webp', 'sitemap.xml', 'robots.txt'];
 
 async function js(files) {
@@ -83,9 +83,9 @@ const sp = sprite(read('index.html'));
 const icons = emit('icons', 'svg', sp.svg);
 fs.writeFileSync(path.join(OUT, 'index.html'),
   rewrite(sp.html.replaceAll('ICONS#', icons + '#'), APP_CSS, [...CORE_JS, ...LAZY_JS], appCss,
-    `  <script src="${core}" data-ru="${ru}"></script>\n${lazyLoader}`));
+    `  <script src="${core}" data-ru="${ru}" defer></script>\n${lazyLoader}`));
 for (const p of PAGES) {
-  fs.writeFileSync(path.join(OUT, p), rewrite(read(p), PAGE_CSS, PAGE_JS, pageCss, `  <script src="${pageJs}" data-ru="${ru}"></script>`));
+  fs.writeFileSync(path.join(OUT, p), rewrite(read(p), PAGE_CSS, PAGE_JS, pageCss, `  <script src="${pageJs}" data-ru="${ru}" defer></script>`));
 }
 COPY.forEach(copy);
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');

@@ -35,4 +35,19 @@
     st.textContent = 'Готово. Напишемо, щойно застосунок зʼявиться.'; st.className = 'form__status is-ok';
     form.reset();
   });
+
+  // Заявка автопарку (надсилання — разом із сервером)
+  const fleet = document.querySelector('[data-form="fleet"]');
+  fleet?.addEventListener('submit', e => {
+    e.preventDefault();
+    const st = fleet.querySelector('.form__status');
+    const bad = (el, t) => { el?.setAttribute('aria-invalid', 'true'); st.textContent = t; st.className = 'form__status is-error'; el?.focus(); };
+    [...fleet.elements].forEach(el => el.removeAttribute?.('aria-invalid'));
+    if (fleet.company.value.trim().length < 2) return bad(fleet.company, 'Вкажіть назву компанії.');
+    if (!(+fleet.cars.value >= 2)) return bad(fleet.cars, 'Вкажіть кількість авто, від 2.');
+    if (!/^\+?3?8?0\d{9}$/.test(fleet.phone.value.replace(/[\s()-]/g, ''))) return bad(fleet.phone, 'Телефон у форматі +380 XX XXX XX XX.');
+    if (!fleet.consent.checked) return bad(null, 'Потрібна ваша згода на обробку даних.');
+    st.textContent = 'Заявку надіслано. Менеджер звʼяжеться з вами протягом робочого дня.'; st.className = 'form__status is-ok';
+    fleet.reset();
+  });
 })();

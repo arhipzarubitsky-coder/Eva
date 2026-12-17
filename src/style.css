@@ -248,6 +248,10 @@ body.static-bg .galaxy-bg {
   background: #000 url(bg-stars.webp) center / cover no-repeat;
 }
 
+/* Живий фон проявляється поверх статичної картинки */
+.galaxy-bg .galaxy-canvas { opacity: 0; transition: opacity 1.6s ease; }
+body.galaxy-on .galaxy-bg .galaxy-canvas { opacity: 1; }
+
 .galaxy-container {
   overflow: hidden;
 }

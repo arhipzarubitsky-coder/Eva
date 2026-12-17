@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Єва для автопарків — евакуація за підпискою з оплатою за рахунком</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#07070b">
+  <meta name="description" content="Підписка на евакуацію для автопарків, таксі й курʼєрських служб у Києві та Одесі: оплата за рахунком, один кабінет на всі авто, звіт по викликах.">
+  <link rel="canonical" href="https://arhipzarubitsky-coder.github.io/Eva/fleets.html">
+  <link rel="preload" href="fonts/unbounded-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="sections.css">
+  <link rel="stylesheet" href="extras.css">
+  <link rel="stylesheet" href="page.css">
+</head>
+<body class="entered page-doc">
+  <header class="page-top">
+    <a class="page-brand" href="index.html" aria-label="Єва — на головну">Єва</a>
+    <div class="page-top__right">
+      <a class="page-back" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>На головну</span></a>
+      <button class="lang-toggle" type="button" aria-label="UA RU — мова сайту: українська. Перемкнути на російську"><span data-l="uk">UA</span><span data-l="ru">RU</span></button>
+    </div>
+  </header>
+  <main class="page-main">
+    <article class="doc container narrow fleet">
+      <h1 class="doc__title">Евакуація для автопарків</h1>
+      <p class="doc__meta">Таксі, курʼєрські служби, оренда й корпоративні авто · Київ і Одеса</p>
+      <div class="fleet__grid">
+        <section class="doc__sec"><h2>Оплата за рахунком</h2><p>Один рахунок щомісяця на всі машини, акти й документи для бухгалтерії. Без особистих карток водіїв.</p></section>
+        <section class="doc__sec"><h2>Один кабінет на парк</h2><p>Додаєте й прибираєте авто, бачите статус кожної підписки та всі виклики наживо.</p></section>
+        <section class="doc__sec"><h2>Звіт по викликах</h2><p>Хто, коли, куди й за скільки хвилин приїхав. Простої видно одразу.</p></section>
+        <section class="doc__sec"><h2>Гарантія 60 хвилин</h2><p>Не приїхали в місті за годину — місяць підписки для цього авто безкоштовно.</p></section>
+      </div>
+      <form class="panel form is-in fleet__form" data-form="fleet" novalidate>
+        <h2 class="fleet__title">Отримати пропозицію</h2>
+        <label class="field"><span class="field__label">Компанія</span><input class="field__input" name="company" autocomplete="organization" required></label>
+        <div class="field-row">
+          <label class="field"><span class="field__label">Скільки авто</span><input class="field__input" name="cars" type="number" inputmode="numeric" min="2" placeholder="10" required></label>
+          <label class="field"><span class="field__label">Телефон</span><input class="field__input" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380" required></label>
+        </div>
+        <label class="consent"><input type="checkbox" name="consent" required><span>Погоджуюсь з обробкою персональних даних</span></label>
+        <button class="btn btn--amber btn--wide" type="submit">Надіслати заявку</button>
+        <p class="form__status" role="status" aria-live="polite"></p>
+      </form>
+    </article>
+  </main>
+  <footer class="page-foot">
+    <span>© 2026 Єва</span>
+    <nav aria-label="Документи"><a href="offer.html">Публічна оферта</a><a href="privacy.html">Конфіденційність і cookie</a></nav>
+  </footer>
+  <div class="cookie" role="dialog" aria-live="polite" aria-label="Cookie" hidden>
+    <p>Ми використовуємо cookie, щоб сайт працював і ми бачили, що покращити. <a href="privacy.html">Докладніше</a></p>
+    <div class="cookie__btns">
+      <button class="btn btn--ghost btn--sm" type="button" data-cookie="necessary">Лише необхідні</button>
+      <button class="btn btn--amber btn--sm" type="button" data-cookie="all">Прийняти</button>
+    </div>
+  </div>
+  <script src="extras.js"></script>
+  <script src="analytics.js"></script>
+  <script src="page.js"></script>
+  <script src="i18n.js"></script>
+</body>
+</html>

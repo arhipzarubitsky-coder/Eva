@@ -367,8 +367,50 @@ a.sos-fab { text-decoration: none; color: #fff; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
 }
 
+
+/* ---------- Довіра, калькулятор, сегменти (план 4.2, 4.4, 4.5, 4.8) ---------- */
+.trust__grid, .who__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.trust__card, .who__card { display: grid; align-content: start; gap: 8px; padding: 20px; border-radius: 18px; color: inherit; text-decoration: none; }
+.trust__card h3, .who__card h3 { margin: 0; font: 600 16px/1.3 "Unbounded", system-ui, sans-serif; letter-spacing: -0.01em; color: var(--eva-text, #eef1f8); }
+.trust__card p, .who__card p { margin: 0; font-size: 14px; line-height: 1.55; color: rgba(222, 228, 242, .68); }
+.trust__card--main { grid-row: span 3; align-content: center; padding: 28px; background: radial-gradient(120% 90% at 0% 0%, rgba(255, 179, 92, .14), transparent 60%), rgba(18, 21, 32, .92); box-shadow: inset 0 0 0 1px rgba(255, 179, 92, .28); }
+.trust__card--main h3 { font-size: clamp(20px, 2.2vw, 26px); line-height: 1.2; }
+.trust__badge { justify-self: start; padding: 5px 10px; border-radius: 999px; background: rgba(255, 179, 92, .14); color: #ffd29a; font-size: 12px; }
+.trust__grid { grid-template-columns: 1.3fr 1fr; }
+.trust__link { justify-self: start; margin-top: 4px; font-size: 13.5px; color: #ffb35c; text-decoration: underline; text-underline-offset: 3px; }
+.who__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.who__card--fleet { box-shadow: inset 0 0 0 1px rgba(255, 179, 92, .25); transition: box-shadow .25s ease, translate .25s ease; }
+.who__card--fleet:hover { box-shadow: inset 0 0 0 1px rgba(255, 179, 92, .55); translate: 0 -2px; }
+.who__card--fleet:focus-visible { outline: 2px solid #ffb35c; outline-offset: 3px; }
+
+.calc { display: grid; gap: 16px; padding: 22px; border-radius: 20px; }
+.calc__row { display: grid; gap: 8px; }
+.calc__n { color: #ffb35c; }
+.calc__range { width: 100%; accent-color: #ffb35c; }
+.calc__out { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.calc__out > div { display: grid; gap: 4px; padding: 14px; border-radius: 14px; background: rgba(255, 255, 255, .04); box-shadow: inset 0 0 0 1px rgba(210, 220, 255, .08); }
+.calc__out span { font-size: 12.5px; color: rgba(222, 228, 242, .6); }
+.calc__out b { font: 600 20px/1.1 "Unbounded", system-ui, sans-serif; color: #eef1f8; }
+.calc__verdict { margin: 0; font-size: 14px; line-height: 1.5; }
+.calc__verdict.is-ok { color: #8ee6b0; }
+.calc__verdict.is-warn { color: #ffd29a; }
+
+@media (max-width: 900px) {
+  .trust__grid { grid-template-columns: 1fr; }
+  .trust__card--main { grid-row: auto; }
+  .who__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .who__grid, .calc__out { grid-template-columns: 1fr; }
+}
+
 /* Розділи нижче першого екрана браузер не малює, поки до них не догорнули (2.5) */
-#services, #coverage, #faq, #partners, #contact, .footer { content-visibility: auto; contain-intrinsic-size: auto 700px; }
+#trust, #services, #value, #who, #coverage, #faq, #partners, #contact, .footer { content-visibility: auto; contain-intrinsic-size: auto 700px; }
 
 /* На вузькому телефоні кнопка мови стоїть під меню — заголовок не заходить під неї */
 @media (max-width: 420px) { .intro-title { padding-right: 46px; } }
+
+/* Місце під карточки bento до того, як їх намалює скрипт — сторінка не «стрибає» (CLS) */
+.bento:empty { min-height: 940px; }
+@media (max-width: 480px) { .bento:empty { min-height: 1048px; } }
+@media (max-width: 370px) { .bento:empty { min-height: 1224px; } }

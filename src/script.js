@@ -83,6 +83,7 @@ const STATIC_BG = window.matchMedia('(prefers-reduced-motion: reduce), (max-widt
 
 function startGalaxy() {
   if (STATIC_BG) { document.body.classList.add('static-bg'); applyQuality(); return; }
+  if (galaxy) return;
   const q = QUALITY[quality];
   galaxy = Galaxy(document.querySelector('.galaxy-bg'), {
     density: 1,
@@ -96,8 +97,10 @@ function startGalaxy() {
     layers: q.layers,
     mouseInteraction: false,
     mouseRepulsion: false,
-    clickWarp: false
+    clickWarp: false,
+    intro: false
   });
+  document.body.classList.add('galaxy-on');
   applyQuality();
   setTimeout(watchPerformance, 2500);   // после «влёта» звёзд
 }
@@ -244,7 +247,17 @@ function startBento() {
 
 function enterSite() {
   // WebGL-фон запускаем после первого кадра: сначала клиент видит текст и SOS, потом звёзды
-  const later = () => setTimeout(() => requestAnimationFrame(startGalaxy), 150);
+  // Спершу статична картинка зірок (миттєво), живий фон вмикається пізніше й плавно проявляється поверх неї:
+  // перший екран не чекає на WebGL і не «мерехтить» під час завантаження
+  document.body.classList.add('static-bg');
+  const later = () => {
+    const go = () => requestAnimationFrame(startGalaxy);
+    let done = false;
+    const once = () => { if (done) return; done = true; removeEventListener('scroll', once); removeEventListener('pointermove', once); go(); };
+    addEventListener('scroll', once, { passive: true, once: true });
+    addEventListener('pointermove', once, { passive: true, once: true });
+    setTimeout(once, 3500);
+  };
   document.readyState === 'complete' ? later() : window.addEventListener('load', later, { once: true });
   startNav();
   startBell();

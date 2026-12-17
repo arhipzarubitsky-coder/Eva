@@ -101,6 +101,38 @@
     notify.reset();
   });
 
+  // ---------- Підписка чи разовий виклик (план 4.2) ----------
+  const calc = $('.calc');
+  if (calc) {
+    const plans = $('.calc__plans', calc);
+    const fmt = n => `${Math.round(n).toLocaleString('uk-UA')} ₴`;
+    const upd = () => {
+      const p = $('[aria-checked="true"]', plans);
+      const price = +p.dataset.price, limit = +p.dataset.calls;
+      const n = +calc.n.value;
+      const one = Math.max(0, +calc.once.value || 0);
+      const sub = price * 12 + Math.max(0, n - limit) * one;   // понад ліміт — за ціною підрядника
+      const once = n * one;
+      $('.calc__n', calc).textContent = n;
+      $('.calc__sub', calc).textContent = fmt(sub);
+      $('.calc__once', calc).textContent = fmt(once);
+      const v = $('.calc__verdict', calc);
+      v.className = 'calc__verdict ' + (sub < once ? 'is-ok' : 'is-warn');
+      v.textContent = sub < once
+        ? `Підписка вигідніша на ${fmt(once - sub)} на рік.`
+        : `Разові виклики дешевші на ${fmt(sub - once)}. Підписка — це ще запуск двигуна, запис на СТО і спокій: ціну не треба узгоджувати в момент поломки.`;
+    };
+    plans.addEventListener('click', e => {
+      const b = e.target.closest('[role="radio"]');
+      if (!b) return;
+      $$('[role="radio"]', plans).forEach(x => x.setAttribute('aria-checked', String(x === b)));
+      upd();
+    });
+    calc.addEventListener('input', upd);
+    calc.addEventListener('submit', e => e.preventDefault());
+    upd();
+  }
+
   // ---------- Часті питання: тексти в HTML (видно пошуку й без JS) ----------
   const faqBox = $('.faq');
   if (faqBox) {
@@ -226,8 +258,23 @@
   });
 
   // ---------- Окно оформления (ТЗ, раздел 7) ----------
+  // Вікно лежить у <template id="tpl-order"> і зʼявляється в DOM лише при першому «Оформити» (менше вузлів на старті)
+  let openOrderFn = null;
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-order]');
+    if (!t || openOrderFn) return;
+    const tpl = document.getElementById('tpl-order');
+    if (!tpl) return;
+    document.body.appendChild(tpl.content.cloneNode(true));
+    openOrderFn = initOrder();
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    openOrderFn(t.dataset.plan != null ? +t.dataset.plan : 0);
+  }, true);
+  if ($('dialog.order')) openOrderFn = initOrder();
+
+  function initOrder() {
   const dlg = $('dialog.order');
-  if (!dlg) return;
   const box = $('.order__box', dlg);
   const plansBox = $('.order__plans', dlg);
   let plan = 0, pay = 'card';
@@ -334,4 +381,6 @@
     }, reduce ? 0 : 1100);
   });
   $('[data-retry]', dlg).addEventListener('click', () => goStep(2));
+  return openOrder;
+  }
 })();

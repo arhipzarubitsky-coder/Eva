@@ -166,3 +166,10 @@ body.page-doc {
 /* поле email не вылезает за панель на узком экране */
 .soon > *, .soon__form { min-width: 0; }
 .soon__form .field, .soon__form .field__input { width: 100%; min-width: 0; box-sizing: border-box; }
+
+/* Сторінка для автопарків (план 4.8) */
+.fleet__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 8px 0 20px; }
+.fleet__grid .doc__sec { margin: 0; }
+.fleet__form { display: grid; gap: 14px; max-width: 560px; }
+.fleet__title { margin: 0; font: 600 20px/1.2 "Unbounded", system-ui, sans-serif; }
+@media (max-width: 640px) { .fleet__grid { grid-template-columns: 1fr; } }

@@ -206,7 +206,7 @@ function MagicBento(mount, props = {}) {
         </div>` : ''}
         ${entry.visual ? `<div class="magic-bento__visual" aria-hidden="true">${entry.visual}</div>` : ''}
         ${entry.title || entry.description ? `<div class="magic-bento__text">
-          ${entry.title ? `<h3 class="magic-bento__title">${esc(entry.title)}</h3>` : ''}
+          ${entry.title ? `<h2 class="magic-bento__title">${esc(entry.title)}</h2>` : ''}
           ${entry.description ? `<p class="magic-bento__description">${esc(entry.description)}</p>` : ''}
         </div>` : ''}
       </div>
