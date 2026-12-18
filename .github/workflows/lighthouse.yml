@@ -1,0 +1,26 @@
+# Перевірка швидкості після кожного оновлення сайту (план замовника, п. 3.3).
+# Мобільна версія: продуктивність ≥ 85, LCP < 2,5 с, CLS < 0,1. Звіти — в Artifacts запуску.
+name: Lighthouse
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Lighthouse CI
+        run: npx --yes @lhci/cli@0.14.x autorun
+      - name: Зберегти звіти
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/
