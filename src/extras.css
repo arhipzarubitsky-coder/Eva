@@ -404,6 +404,28 @@ a.sos-fab { text-decoration: none; color: #fff; }
   .who__grid, .calc__out { grid-template-columns: 1fr; }
 }
 
+
+/* Місця під цифри, логотипи, фото й відгуки (план 4.4) */
+.proof { display: grid; gap: 12px; margin-top: 12px; }
+.proof__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.proof__stat { display: grid; gap: 4px; padding: 18px 20px; border-radius: 18px; background: rgba(18, 21, 32, .9); box-shadow: inset 0 0 0 1px rgba(210, 220, 255, .08); }
+.proof__stat b { font: 600 clamp(24px, 3vw, 34px)/1 "Unbounded", system-ui, sans-serif; color: #ffb35c; }
+.proof__stat span { font-size: 13px; color: rgba(222, 228, 242, .62); }
+.proof__logos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.proof__logo { display: grid; place-items: center; height: 64px; border-radius: 14px; font: 600 12px/1 "Unbounded", system-ui, sans-serif; letter-spacing: .02em; color: rgba(222, 228, 242, .28); background: rgba(255, 255, 255, .025); border: 1px dashed rgba(210, 220, 255, .14); }
+.proof__row { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; }
+.proof__photo { margin: 0; display: grid; place-items: end start; min-height: 180px; padding: 18px; border-radius: 18px; background: linear-gradient(180deg, transparent 40%, rgba(7, 8, 13, .85)), radial-gradient(80% 70% at 70% 30%, rgba(255, 179, 92, .16), transparent 60%), #141824; box-shadow: inset 0 0 0 1px rgba(210, 220, 255, .08); }
+.proof__photo span { font-size: 13px; color: rgba(222, 228, 242, .6); }
+.proof__quote { margin: 0; display: grid; align-content: space-between; gap: 14px; padding: 20px; border-radius: 18px; background: rgba(18, 21, 32, .9); box-shadow: inset 0 0 0 1px rgba(210, 220, 255, .08); }
+.proof__quote p { margin: 0; font-size: 15px; line-height: 1.5; color: rgba(238, 241, 248, .85); }
+.proof__quote p::before { content: "“"; display: block; font: 600 34px/0.8 "Unbounded", system-ui, sans-serif; color: #ffb35c; }
+.proof__quote cite { font-style: normal; font-size: 13px; color: rgba(222, 228, 242, .55); }
+@media (max-width: 760px) {
+  .proof__stats, .proof__row { grid-template-columns: 1fr; }
+  .proof__logos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .proof__logo:nth-child(n+4) { display: none; }
+}
+
 /* Розділи нижче першого екрана браузер не малює, поки до них не догорнули (2.5) */
 #trust, #services, #value, #who, #coverage, #faq, #partners, #contact, .footer { content-visibility: auto; contain-intrinsic-size: auto 700px; }
 
